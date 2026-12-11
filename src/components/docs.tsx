@@ -1,0 +1,80 @@
+import { useState, type ReactNode } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { LightScope } from '@/components/light-scope'
+import { cn } from '@/lib/utils'
+
+export function CodeBlock({ code, className }: { code: string; className?: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch { /* ignore */ }
+  }
+  return (
+    <div className={cn('relative rounded-lg border bg-zinc-950 text-zinc-50 dark:bg-zinc-900/60', className)}>
+      <Button variant="ghost" size="icon-sm" onClick={copy} className="absolute right-2 top-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-50 dark:hover:bg-zinc-800" aria-label="Copy code">
+        {copied ? <Check /> : <Copy />}
+      </Button>
+      <pre className="m-0 max-h-[450px] overflow-auto p-4 pr-12 font-mono text-[13px] leading-relaxed">
+        <code>{code}</code>
+      </pre>
+    </div>
+  )
+}
+
+export function ComponentPreview({ preview, code, align = 'center' }: { preview: ReactNode; code: string; align?: 'center' | 'start' }) {
+  return (
+    <Tabs defaultValue="preview" className="relative mt-4 mb-6 gap-0">
+      <TabsList className="mb-2 justify-start">
+        <TabsTrigger value="preview">Preview</TabsTrigger>
+        <TabsTrigger value="code">Code</TabsTrigger>
+      </TabsList>
+      <TabsContent value="preview" className="m-0">
+        <LightScope className={cn('flex min-h-[260px] w-full flex-wrap gap-4 rounded-lg border p-6 sm:p-10', align === 'center' ? 'items-center justify-center' : 'items-start justify-start')}>
+          {preview}
+        </LightScope>
+      </TabsContent>
+      <TabsContent value="code" className="m-0">
+        <CodeBlock code={code} className="min-h-[260px]" />
+      </TabsContent>
+    </Tabs>
+  )
+}
+
+export function H2({ id, children }: { id: string; children: ReactNode }) {
+  return <h2 id={id} className="mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0">{children}</h2>
+}
+
+export function H3({ id, children }: { id?: string; children: ReactNode }) {
+  return <h3 id={id} className="mt-8 scroll-m-20 text-xl font-semibold tracking-tight">{children}</h3>
+}
+
+export function P({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cn('leading-7 [&:not(:first-child)]:mt-4', className)}>{children}</p>
+}
+
+export function Code({ children }: { children: ReactNode }) {
+  return <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-[0.8rem]">{children}</code>
+}
+
+export function PageIntro({ title, description, crumbs, children }: { title: string; description: string; crumbs: string[]; children?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        {crumbs.map((c, i) => (
+          <span key={c} className="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden>/</span>}
+            <span className={i === crumbs.length - 1 ? 'text-foreground' : ''}>{c}</span>
+          </span>
+        ))}
+      </div>
+      <h1 className="scroll-m-20 text-4xl font-bold tracking-tight">{title}</h1>
+      <p className="text-balance text-[1.05rem] text-muted-foreground sm:text-base">{description}</p>
+      {children}
+    </div>
+  )
+}
