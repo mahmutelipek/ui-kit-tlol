@@ -24,7 +24,7 @@ type PaymentFormProps = Omit<React.ComponentProps<"form">, "title" | "onChange">
   consents?: Consent[]
   errors?: Record<string, string>
   secureNote?: string
-  labels?: { name?: string; number?: string; expiry?: string; cvc?: string }
+  labels?: { name?: string; number?: string; expiry?: string; cvc?: string; expiryPlaceholder?: string }
 }
 
 /**
@@ -33,7 +33,7 @@ type PaymentFormProps = Omit<React.ComponentProps<"form">, "title" | "onChange">
  */
 function PaymentForm({ className, methods, method, onMethodChange, consents = [], errors = {}, secureNote = "Your payment is encrypted", labels = {}, ...props }: PaymentFormProps) {
   const uid = React.useId()
-  const L = { name: "Name on card", number: "Card number", expiry: "Expiry date", cvc: "Security code", ...labels }
+  const L = { name: "Name on card", number: "Card number", expiry: "Expiry date", cvc: "Security code", expiryPlaceholder: "MM / YY", ...labels }
   const [inner, setInner] = React.useState(methods[0]?.id)
   const current = method ?? inner
   const f = (name: string, label: string, p: React.ComponentProps<typeof Input>) => (
@@ -54,10 +54,10 @@ function PaymentForm({ className, methods, method, onMethodChange, consents = []
               : (
                 <FieldGroup>
                   <p className="flex items-center gap-1.5 rounded-lg bg-(--feedback-success-subtle) px-3 py-2 text-xs font-medium text-(--feedback-success-text)"><LockIcon className="size-3.5" />{secureNote}</p>
-                  {f("cardName", L.name, { autoComplete: "cc-name", placeholder: "Name Surname" })}
+                  {f("cardName", L.name, { autoComplete: "cc-name" })}
                   {f("cardNumber", L.number, { autoComplete: "cc-number", inputMode: "numeric", placeholder: "0000 0000 0000 0000" })}
                   <div className="grid grid-cols-2 gap-4">
-                    {f("cardExpiry", L.expiry, { autoComplete: "cc-exp", inputMode: "numeric", placeholder: "MM / YY" })}
+                    {f("cardExpiry", L.expiry, { autoComplete: "cc-exp", inputMode: "numeric", placeholder: L.expiryPlaceholder })}
                     {f("cardCvc", L.cvc, { autoComplete: "cc-csc", inputMode: "numeric", placeholder: "123" })}
                   </div>
                 </FieldGroup>

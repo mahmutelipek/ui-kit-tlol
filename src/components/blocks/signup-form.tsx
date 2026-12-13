@@ -14,6 +14,8 @@ type SignupFormProps = Omit<React.ComponentProps<"form">, "title"> & {
   description?: React.ReactNode
   errors?: Partial<Record<SignupFields, string>>
   submitLabel?: string
+  /** Replaces the field labels, for translation. */
+  labels?: Partial<Record<"firstName" | "lastName" | "email" | "password", string>>
   loading?: boolean
   /** The hint under the password field. */
   passwordHint?: string
@@ -25,7 +27,7 @@ type SignupFormProps = Omit<React.ComponentProps<"form">, "title"> & {
 }
 
 /** Create an account: name, email, password and the terms. */
-function SignupForm({ className, title = "Create an account", description, errors = {}, submitLabel = "Create account", loading, passwordHint = "At least 8 characters", termsLabel = "I accept the terms of use", providers, providersDivider = "Or sign up with email", footer, ...props }: SignupFormProps) {
+function SignupForm({ className, title = "Create an account", description, errors = {}, submitLabel = "Create account", labels = {}, loading, passwordHint = "At least 8 characters", termsLabel = "I accept the terms of use", providers, providersDivider = "Or sign up with email", footer, ...props }: SignupFormProps) {
   const uid = React.useId()
   const text = (name: SignupFields, label: string, type: string, auto: string, hint?: string) => (
     <Field data-invalid={!!errors[name] || undefined}>
@@ -43,9 +45,9 @@ function SignupForm({ className, title = "Create an account", description, error
           <FieldGroup>
             {providers}
             {providers && <FieldSeparator>{providersDivider}</FieldSeparator>}
-            <div className="grid gap-4 @xs:grid-cols-2">{text("firstName", "First name", "text", "given-name")}{text("lastName", "Last name", "text", "family-name")}</div>
-            {text("email", "Email", "email", "email")}
-            {text("password", "Password", "password", "new-password", passwordHint)}
+            <div className="grid gap-4 @xs:grid-cols-2">{text("firstName", labels.firstName ?? "First name", "text", "given-name")}{text("lastName", labels.lastName ?? "Last name", "text", "family-name")}</div>
+            {text("email", labels.email ?? "Email", "email", "email")}
+            {text("password", labels.password ?? "Password", "password", "new-password", passwordHint)}
             <Field data-invalid={!!errors.terms || undefined}>
               <div className="flex items-start gap-2.5">
                 <Checkbox id={`${uid}-terms`} name="terms" aria-invalid={!!errors.terms || undefined} className="mt-0.5" />

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+- `tailwind-merge` 3: a `className` now replaces the kit's `h-(--control-height-md)` style classes instead of sitting next to them.
+- The kit no longer has `dark:` classes. The docs site keeps its dark look for its own controls (`dark.css`).
+- Blocks: every word, including screen reader text and placeholders, has a prop (`labels`, `wasLabel`, `includedLabel` ...). A test keeps it that way.
+- A build without `REGISTRY_URL` warns; `REGISTRY_STRICT=1` makes it fail.
+- GitHub Actions runs the tests on every push to `main` and on pull requests.
+- Removed `scripts/push-to-github.sh`.
+
 ## 0.3.0
 
 - Blocks (`src/components/blocks`): Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form, Order Card. A Checkout Flow page shows them together. They are in the registry as `registry:block`.

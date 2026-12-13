@@ -95,3 +95,22 @@
   --shadow-color: var(--color-alpha-black-40);
   --shadow-color-strong: var(--color-alpha-black-60);
 }
+
+/*
+ * The kit has no dark: classes. These rules keep the docs shell's own controls (the header, the search, the
+ * code tabs) lightly tinted in dark mode, as they were before. Previews are skipped: they stay light.
+ */
+html[data-mode="dark"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"], [data-slot="button"][data-variant="outline"]):not([data-preview] *) {
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+}
+html[data-mode="dark"] :is([data-slot="select-trigger"], [data-slot="button"][data-variant="outline"]):not([data-preview] *):hover {
+  background-color: color-mix(in oklab, var(--input) 50%, transparent);
+}
+html[data-mode="dark"] [data-slot="button"][data-variant="ghost"]:not([data-preview] *):hover {
+  background-color: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+html[data-mode="dark"] [data-slot="tabs-trigger"][data-state="active"]:not([data-preview] *) {
+  border-color: var(--input);
+  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  color: var(--foreground);
+}

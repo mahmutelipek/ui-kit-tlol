@@ -652,6 +652,8 @@ export const rows: [string, string, string, string][] = [
   ["Cards show a description and price. Chips show a short label.", "Kartlar açıklama ve fiyat gösterir. Çipler kısa bir etiket gösterir.", "Карточки показывают описание и цену. Чипы показывают короткую подпись.", "Karten zeigen Beschreibung und Preis. Chips zeigen eine kurze Beschriftung."],
   ["The chosen variant, and the change handler.", "Seçilen varyant ve değişiklik işleyicisi.", "Выбранный вариант и обработчик изменения.", "Die gewählte Variante und der Änderungs-Handler."],
   ["Pick one variant of a product: ticket type, date, size. Built on the radio group, so the arrow keys work.", "Ürünün bir varyantını seçin: bilet türü, tarih, beden. Radio grubu üzerine kuruludur, ok tuşları çalışır.", "Выбор одного варианта товара: тип билета, дата, размер. Построен на группе радиокнопок, поэтому работают стрелки.", "Eine Variante eines Produkts wählen: Tickettyp, Datum, Größe. Auf der Radiogruppe aufgebaut, daher funktionieren die Pfeiltasten."],
+  // blocks (labels)
+  ["Words that only screen readers read, for translation.", "Yalnızca ekran okuyucuların okuduğu sözcükler, çeviri için.", "Слова, которые читают только экранные считыватели, для перевода.", "Wörter, die nur Screenreader vorlesen, für die Übersetzung."],
   // project components
   ["Project Components", "Proje Bileşenleri", "Компоненты проекта", "Projekt-Komponenten"],
   ["Bottom Nav", "Alt Gezinme", "Нижняя навигация", "Untere Navigation"],

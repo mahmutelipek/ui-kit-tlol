@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { cn } from '../src/lib/utils'
 
 // No browser here: these read the source. They keep the kit free of the docs site and of any one project.
 const walk = (dir: string): string[] =>
@@ -37,6 +38,29 @@ test('every theme has its tokens and a label', () => {
   const ids = [...gen.matchAll(/"id":"([^"]+)"/g)].map((m) => m[1])
   expect(ids.length).toBeGreaterThan(0)
   for (const id of ids) expect(css).toContain(`[data-theme="${id}"]`)
+})
+
+test('the kit has no dark: classes (the kit has one look; dark mode is for the docs site)', () => {
+  const found = kitFiles.filter((f) => /(^|[\s"'`])dark:[^\s"'`]/.test(readFileSync(f, 'utf8')))
+  expect(found).toEqual([])
+})
+
+test('blocks keep no fixed words: aria-labels, screen reader text and field labels are props', () => {
+  const problems: string[] = []
+  for (const f of walk('src/components/blocks')) {
+    const src = readFileSync(f, 'utf8')
+    if (/aria-label="[A-Za-z]/.test(src)) problems.push(`${f}: a fixed aria-label`)
+    if (/sr-only">[A-Za-z]/.test(src)) problems.push(`${f}: fixed screen reader text`)
+    if (/<(FieldLabel|Label)[^>]*>[A-Za-z]/.test(src)) problems.push(`${f}: a fixed label`)
+    if (/placeholder[:=] ?"[A-Za-z]/.test(src)) problems.push(`${f}: a fixed placeholder`)
+  }
+  expect(problems).toEqual([])
+})
+
+test('cn() lets a className override a kit size (tailwind-merge knows the v4 variable classes)', () => {
+  expect(cn('h-(--control-height-md) px-(--control-padding-x-md)', 'h-12 px-6')).toBe('h-12 px-6')
+  // width and color of a ring are two things: both stay
+  expect(cn('ring-[3px] ring-(--focus-ring)')).toBe('ring-[3px] ring-(--focus-ring)')
 })
 
 test('the registry: every item installs with what it imports', () => {

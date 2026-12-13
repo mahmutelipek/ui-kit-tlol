@@ -4,6 +4,12 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = (process.env.REGISTRY_URL ?? 'http://localhost:4173').replace(/\/$/, '');
+// Items point at each other by this address. A build for deployment without it would send every install to localhost.
+if (!process.env.REGISTRY_URL) {
+  const msg = 'REGISTRY_URL is not set: the registry points at http://localhost:4173. Set it for a deployed build, for example REGISTRY_URL=https://ui.example.com npm run build.';
+  if (process.env.REGISTRY_STRICT === '1') { console.error(`Error: ${msg}`); process.exit(1); }
+  console.warn(`Warning: ${msg}`);
+}
 const url = (name) => `${BASE}/r/${name}.json`;
 const title = (n) => n.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 

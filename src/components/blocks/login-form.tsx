@@ -12,6 +12,8 @@ type LoginFormProps = Omit<React.ComponentProps<"form">, "title"> & {
   error?: string
   errors?: { email?: string; password?: string }
   submitLabel?: string
+  /** Replaces the field labels, for translation. */
+  labels?: { email?: string; password?: string }
   loading?: boolean
   forgotHref?: string
   forgotLabel?: string
@@ -23,7 +25,7 @@ type LoginFormProps = Omit<React.ComponentProps<"form">, "title"> & {
 }
 
 /** Email and password sign in. */
-function LoginForm({ className, title = "Sign in", description, error, errors = {}, submitLabel = "Sign in", loading, forgotHref, forgotLabel = "Forgot password?", providers, providersDivider = "Or continue with email", footer, ...props }: LoginFormProps) {
+function LoginForm({ className, title = "Sign in", description, error, errors = {}, submitLabel = "Sign in", labels = {}, loading, forgotHref, forgotLabel = "Forgot password?", providers, providersDivider = "Or continue with email", footer, ...props }: LoginFormProps) {
   const uid = React.useId()
   return (
     <Card data-slot="login-form" className={cn("w-full max-w-sm", className)}>
@@ -35,13 +37,13 @@ function LoginForm({ className, title = "Sign in", description, error, errors = 
             {providers && <FieldSeparator>{providersDivider}</FieldSeparator>}
             {error && <p role="alert" className="rounded-md border border-(--feedback-error-border) bg-(--feedback-error-subtle) px-3 py-2 text-sm text-(--feedback-error-text)">{error}</p>}
             <Field data-invalid={!!errors.email || undefined}>
-              <FieldLabel htmlFor={`${uid}-email`}>Email</FieldLabel>
+              <FieldLabel htmlFor={`${uid}-email`}>{labels.email ?? "Email"}</FieldLabel>
               <Input id={`${uid}-email`} name="email" type="email" autoComplete="email" aria-invalid={!!errors.email || undefined} />
               {errors.email && <FieldError>{errors.email}</FieldError>}
             </Field>
             <Field data-invalid={!!errors.password || undefined}>
               <div className="flex items-center">
-                <FieldLabel htmlFor={`${uid}-password`}>Password</FieldLabel>
+                <FieldLabel htmlFor={`${uid}-password`}>{labels.password ?? "Password"}</FieldLabel>
                 {forgotHref && <a href={forgotHref} className="ml-auto rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-(--focus-ring)">{forgotLabel}</a>}
               </div>
               <Input id={`${uid}-password`} name="password" type="password" autoComplete="current-password" aria-invalid={!!errors.password || undefined} />

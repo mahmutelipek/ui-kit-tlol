@@ -22,7 +22,7 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 ### Blocks
 
-`src/components/blocks/` holds ready-made sections built from the kit, for selling tickets or any other product: Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form and Order Card. The Checkout Flow page shows how they fit together. They have no text of their own that a project cannot replace (every label is a prop), no data and no payment code: the Payment Form only collects values, so hand the card fields to your payment provider's hosted fields. Install one with `npx shadcn@latest add <url>/r/product-card.json`; it brings the components it needs. `tests/blocks.spec.ts` uses them like a person would.
+`src/components/blocks/` holds ready-made sections built from the kit, for selling tickets or any other product: Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form and Order Card. The Checkout Flow page shows how they fit together. Every word they show, including the words only screen readers read, has a default in English and a prop to replace it (`labels`, `submitLabel`, `wasLabel` ...). They hold no data and no payment code: the Payment Form only collects values, so hand the card fields to your payment provider's hosted fields. Install one with `npx shadcn@latest add <url>/r/product-card.json`; it brings the components it needs. `tests/blocks.spec.ts` uses them like a person would.
 
 ## Add a project theme
 
@@ -42,6 +42,9 @@ npx shadcn@latest add https://ui.example.com/r/button.json
 ```
 
 Then `@import "./kit/kit.css";` after Tailwind. Without `REGISTRY_URL` the addresses point to `http://localhost:4173` (`npm run preview`).
+A build without `REGISTRY_URL` prints a warning. For your deploy step set `REGISTRY_STRICT=1`: the build then stops instead of writing localhost addresses.
+
+The other project needs `tailwind-merge` 3 or newer (shadcn's `cn()` uses it). Version 2 does not know Tailwind v4 variable classes such as `h-(--control-height-md)`, so a `className` of `h-12` would not replace the kit's height.
 
 ```bash
 npm install

@@ -15,7 +15,7 @@ type ProductCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   badge?: React.ReactNode
   /** A line above the title, such as opening hours. */
   meta?: React.ReactNode
-  price: { amount: number; compareAt?: number; currency?: string; locale?: string }
+  price: { amount: number; compareAt?: number; currency?: string; locale?: string; wasLabel?: string; offLabel?: string }
   /** What the product includes. Shown as a check list under the button. */
   features?: Feature[]
   actionLabel?: string
@@ -25,12 +25,15 @@ type ProductCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Shown between the price and the button. Put a VariantPicker or a Counter here. */
   children?: React.ReactNode
   orientation?: "vertical" | "horizontal"
+  /** Words only a screen reader reads for the check and cross icons of `features`. */
+  includedLabel?: string
+  notIncludedLabel?: string
 }
 
 /** A product with image, price and one main action. Variants and quantity go in `children`. */
 function ProductCard({
   className, title, description, image, badge, meta, price, features, actionLabel = "Select", onAction, actionDisabled, actionLoading,
-  children, orientation = "vertical", ...props
+  children, orientation = "vertical", includedLabel = "Included", notIncludedLabel = "Not included", ...props
 }: ProductCardProps) {
   const horizontal = orientation === "horizontal"
   return (
@@ -57,8 +60,8 @@ function ProductCard({
             {features.map((f) => (
               <li key={f.label} className={cn("flex items-start gap-2", f.included === false && "text-muted-foreground line-through")}>
                 {f.included === false
-                  ? <CircleXIcon className="mt-0.5 size-4 shrink-0" aria-label="Not included" />
-                  : <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-label="Included" />}
+                  ? <CircleXIcon className="mt-0.5 size-4 shrink-0" aria-label={notIncludedLabel} />
+                  : <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-label={includedLabel} />}
                 <span>{f.label}</span>
               </li>
             ))}

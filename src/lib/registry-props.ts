@@ -332,6 +332,7 @@ Object.assign(componentProps, {
     ...moneyProps,
     { name: 'showDiscount', type: 'boolean', default: 'true', description: 'Shows the discount badge when there is an old price.' },
     { name: 'size', type: '"sm" | "default" | "lg"', default: '"default"', description: 'Text size.' },
+    { name: 'wasLabel / offLabel', type: 'string', default: '"Was" / "off"', description: 'Words that only screen readers read, for translation.' },
   ],
   'section-header': [
     { name: 'title', type: 'ReactNode', description: 'The title.' },
@@ -349,6 +350,7 @@ Object.assign(componentProps, {
     { name: 'actionDisabled / actionLoading', type: 'boolean', description: 'Disables the button or shows a spinner on it.' },
     { name: 'children', type: 'ReactNode', description: 'Goes between the price and the button. Put a variant picker here.' },
     { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Where the picture goes.' },
+    { name: 'includedLabel / notIncludedLabel', type: 'string', default: '"Included" / "Not included"', description: 'Words that only screen readers read, for translation.' },
   ],
   'variant-picker': [
     { name: 'options', type: '{ value: string; label: string; description?: string; price?: {...}; disabled?: boolean }[]', description: 'The variants to choose from.' },
@@ -405,7 +407,7 @@ Object.assign(componentProps, {
     { name: 'method / onMethodChange', type: 'string / (id: string) => void', description: 'The chosen method, and the change handler.' },
     { name: 'consents', type: '{ id: string; label: ReactNode; required?: boolean }[]', description: 'Checkboxes under the fields, such as the rules.' },
     { name: 'errors', type: 'Record<string, string>', description: 'Error text keyed by field or consent id.' },
-    { name: 'secureNote / labels', type: 'string / { name?, number?, expiry?, cvc? }', description: 'Replaces the words in the form, for translation.' },
+    { name: 'secureNote / labels', type: 'string / { name?, number?, expiry?, cvc?, expiryPlaceholder? }', description: 'Replaces the words in the form, for translation.' },
   ],
   'order-confirmation': [
     { name: 'title / description', type: 'ReactNode', description: 'The message under the check mark.' },
@@ -417,6 +419,7 @@ Object.assign(componentProps, {
     { name: 'error', type: 'string', description: 'One line for the whole form, such as a wrong password.' },
     { name: 'errors', type: '{ email?: string; password?: string }', description: 'Error text per field. A field with an error is marked invalid.' },
     { name: 'submitLabel / loading', type: 'string / boolean', description: 'The button text, and a spinner on it.' },
+    { name: 'labels', type: '{ email?: string; password?: string }', description: 'Replaces the field labels, for translation.' },
     { name: 'forgotHref / forgotLabel', type: 'string', description: 'The link next to the password label.' },
     { name: 'providers', type: 'ReactNode', description: 'Sign in with Google or Apple buttons, above the form.' },
     { name: 'footer', type: 'ReactNode', description: 'A line under the card, such as a link to sign up.' },
@@ -427,6 +430,7 @@ Object.assign(componentProps, {
     { name: 'termsLabel', type: 'ReactNode', description: 'The text of the terms checkbox. Put the links in it.' },
     { name: 'passwordHint', type: 'string', default: '"At least 8 characters"', description: 'The hint under the password field.' },
     { name: 'submitLabel / loading', type: 'string / boolean', description: 'The button text, and a spinner on it.' },
+    { name: 'labels', type: 'Partial<Record<"firstName" | "lastName" | "email" | "password", string>>', description: 'Replaces the field labels, for translation.' },
     { name: 'providers / footer', type: 'ReactNode', description: 'Social buttons above the form, and a line under the card.' },
   ],
   'order-card': [
