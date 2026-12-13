@@ -3,9 +3,13 @@
 // Items: every file in src/components/ui, src/components/project and src/components/blocks, their shared helpers, and the kit styles.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const BASE = (process.env.REGISTRY_URL ?? 'http://localhost:4173').replace(/\/$/, '');
+// On Vercel the address of the site is known at build time, so a deploy works without setting anything.
+const vercel = process.env.VERCEL
+  ? (process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL)
+  : undefined;
+const BASE = (process.env.REGISTRY_URL ?? (vercel ? `https://${vercel}` : 'http://localhost:4173')).replace(/\/$/, '');
 // Items point at each other by this address. A build for deployment without it would send every install to localhost.
-if (!process.env.REGISTRY_URL) {
+if (!process.env.REGISTRY_URL && !vercel) {
   const msg = 'REGISTRY_URL is not set: the registry points at http://localhost:4173. Set it for a deployed build, for example REGISTRY_URL=https://ui.example.com npm run build.';
   if (process.env.REGISTRY_STRICT === '1') { console.error(`Error: ${msg}`); process.exit(1); }
   console.warn(`Warning: ${msg}`);

@@ -42,7 +42,7 @@ npx shadcn@latest add https://ui.example.com/r/button.json
 ```
 
 Then `@import "./kit/kit.css";` after Tailwind. Without `REGISTRY_URL` the addresses point to `http://localhost:4173` (`npm run preview`).
-A build without `REGISTRY_URL` prints a warning. For your deploy step set `REGISTRY_STRICT=1`: the build then stops instead of writing localhost addresses.
+On Vercel you do not need to set it: the build uses the production address of the project (set `REGISTRY_URL` if you serve the site from your own domain). A build without `REGISTRY_URL` anywhere else prints a warning. For your deploy step set `REGISTRY_STRICT=1`: the build then stops instead of writing localhost addresses.
 
 The other project needs `tailwind-merge` 3 or newer (shadcn's `cn()` uses it). Version 2 does not know Tailwind v4 variable classes such as `h-(--control-height-md)`, so a `className` of `h-12` would not replace the kit's height.
 

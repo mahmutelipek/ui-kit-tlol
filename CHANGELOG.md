@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- On Vercel the registry addresses use the project's production address by themselves. Before, a deploy without `REGISTRY_URL` pointed every install at localhost.
+
 ## 0.3.1
 
 - `tailwind-merge` 3: a `className` now replaces the kit's `h-(--control-height-md)` style classes instead of sitting next to them.
