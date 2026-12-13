@@ -1,11 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react'
+import { useT } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { LightScope } from '@/components/light-scope'
+import { KitScope } from '@/components/kit-scope'
 import { cn } from '@/lib/utils'
 
 export function CodeBlock({ code, className }: { code: string; className?: string }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -16,10 +18,10 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
   }
   return (
     <div className={cn('relative rounded-lg border bg-zinc-950 text-zinc-50 dark:bg-zinc-900/60', className)}>
-      <Button variant="ghost" size="icon-sm" onClick={copy} className="absolute right-2 top-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-50 dark:hover:bg-zinc-800" aria-label="Copy code">
+      <Button variant="ghost" size="icon-sm" onClick={copy} className="absolute right-2 top-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-50 dark:hover:bg-zinc-800" aria-label={t('Copy code')}>
         {copied ? <Check /> : <Copy />}
       </Button>
-      <pre className="m-0 max-h-[450px] overflow-auto p-4 pr-12 font-mono text-[13px] leading-relaxed">
+      <pre tabIndex={0} className="m-0 max-h-[450px] overflow-auto p-4 pr-12 font-mono text-[13px] leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -27,16 +29,17 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
 }
 
 export function ComponentPreview({ preview, code, align = 'center' }: { preview: ReactNode; code: string; align?: 'center' | 'start' }) {
+  const t = useT()
   return (
     <Tabs defaultValue="preview" className="relative mt-4 mb-6 gap-0">
       <TabsList className="mb-2 justify-start">
-        <TabsTrigger value="preview">Preview</TabsTrigger>
-        <TabsTrigger value="code">Code</TabsTrigger>
+        <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
+        <TabsTrigger value="code">{t('Code')}</TabsTrigger>
       </TabsList>
       <TabsContent value="preview" className="m-0">
-        <LightScope className={cn('flex min-h-[260px] w-full flex-wrap gap-4 rounded-lg border p-6 sm:p-10', align === 'center' ? 'items-center justify-center' : 'items-start justify-start')}>
+        <KitScope className={cn('flex min-h-[260px] w-full flex-wrap gap-4 rounded-lg border p-6 sm:p-10', align === 'center' ? 'items-center justify-center' : 'items-start justify-start')}>
           {preview}
-        </LightScope>
+        </KitScope>
       </TabsContent>
       <TabsContent value="code" className="m-0">
         <CodeBlock code={code} className="min-h-[260px]" />
@@ -46,11 +49,13 @@ export function ComponentPreview({ preview, code, align = 'center' }: { preview:
 }
 
 export function H2({ id, children }: { id: string; children: ReactNode }) {
-  return <h2 id={id} className="mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0">{children}</h2>
+  const t = useT()
+  return <h2 id={id} className="mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0">{typeof children === 'string' ? t(children) : children}</h2>
 }
 
 export function H3({ id, children }: { id?: string; children: ReactNode }) {
-  return <h3 id={id} className="mt-8 scroll-m-20 text-xl font-semibold tracking-tight">{children}</h3>
+  const t = useT()
+  return <h3 id={id} className="mt-8 scroll-m-20 text-xl font-semibold tracking-tight">{typeof children === 'string' ? t(children) : children}</h3>
 }
 
 export function P({ children, className }: { children: ReactNode; className?: string }) {
@@ -62,18 +67,19 @@ export function Code({ children }: { children: ReactNode }) {
 }
 
 export function PageIntro({ title, description, crumbs, children }: { title: string; description: string; crumbs: string[]; children?: ReactNode }) {
+  const t = useT()
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
         {crumbs.map((c, i) => (
           <span key={c} className="flex items-center gap-1.5">
             {i > 0 && <span aria-hidden>/</span>}
-            <span className={i === crumbs.length - 1 ? 'text-foreground' : ''}>{c}</span>
+            <span className={i === crumbs.length - 1 ? 'text-foreground' : ''}>{t(c)}</span>
           </span>
         ))}
       </div>
-      <h1 className="scroll-m-20 text-4xl font-bold tracking-tight">{title}</h1>
-      <p className="text-balance text-[1.05rem] text-muted-foreground sm:text-base">{description}</p>
+      <h1 className="scroll-m-20 text-4xl font-bold tracking-tight">{t(title)}</h1>
+      <p className="text-balance text-[1.05rem] text-muted-foreground sm:text-base">{t(description)}</p>
       {children}
     </div>
   )

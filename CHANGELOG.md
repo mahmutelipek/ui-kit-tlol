@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.2.0
+
+- Themes come from one list (`tokens/tokens.mjs`). A new project theme is one list line, and the picker, previews and tests follow.
+- The kit is separated from the docs site and from the Legends project (`src/projects/legends`). A test keeps it that way.
+- The kit has its own shadcn registry (`npm run registry`, served at `/r/<name>.json`). Install commands in the docs use it.
+- `src/styles/kit.css` bundles the kit's styles. `dark:` classes no longer follow the visitor's system setting.
+- Project components: Counter, Stepper, Navigation Bar, Footer, Bottom Nav, Selection Bar.
+- 44 px touch targets on touch screens (`touch.css`).
+- Dark mode is for the docs site only. `LightScope` is now `KitScope`.
+- Pages: Setup, Figma coverage, States. API tables for about 55 components. Four languages (EN, TR, RU, DE).
+- Build: big libraries split into their own files (main file 1.75 MB to 0.74 MB).
+
+## 0.1.0
+
+First version: shadcn components on the Figma tokens, docs site, Legends and Nickelodeon themes.

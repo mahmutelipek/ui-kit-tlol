@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, Loader2, Mail, Plus, Terminal, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, CircleAlert, CircleCheck, Info, Loader2, Mail, Plus, Terminal, TriangleAlert } from 'lucide-react'
+import { AlertStateTable, AlertStatesDemo } from '@/components/alert-states'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,10 +24,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { extra } from '@/lib/registry-extra'
+import { dialogExamples } from '@/lib/dialog-examples'
+import { toggleItems } from '@/lib/registry-toggle'
+import { moreItems } from '@/lib/registry-more'
+import { newItems } from '@/lib/registry-new'
+import { projectItems } from '@/lib/registry-project'
+import { stateExamples } from '@/lib/registry-states'
+import { componentProps, type Prop } from '@/lib/registry-props'
 
-export type Example = { title: string; preview: ReactNode; code: string; align?: 'center' | 'start' }
+export type Example = { title: string; preview: ReactNode; code: string; align?: 'center' | 'start'; group?: string }
 export type Platform = 'Web' | 'App'
 export type Item = {
+  props?: Prop[]
   platforms?: Platform[]
   id: string
   title: string
@@ -111,6 +121,25 @@ const items: Item[] = [
 
 <Badge variant="secondary">Badge</Badge>`,
     examples: [
+      {
+        title: 'Colors',
+        preview: (
+          <>
+            <Badge color="theme" appearance="solid">Theme</Badge>
+            <Badge color="green">Green</Badge>
+            <Badge color="amber">Amber</Badge>
+            <Badge color="red" appearance="outline">Red</Badge>
+            <Badge color="blue" dot>Blue</Badge>
+          </>
+        ),
+        code: `<Badge color="theme" appearance="solid">Theme</Badge>
+<Badge color="green">Green</Badge>
+<Badge color="amber">Amber</Badge>
+<Badge color="red" appearance="outline">Red</Badge>
+<Badge color="blue" dot>Blue</Badge>
+
+// 13 colors, 3 looks, see Custom Components / Badges`,
+      },
       {
         title: 'Variants',
         preview: (
@@ -393,7 +422,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
         title: 'Default',
         preview: (
           <Select>
-            <SelectTrigger className="w-[220px]">
+            <SelectTrigger className="w-[220px]" aria-label="Park">
               <SelectValue placeholder="Select a park" />
             </SelectTrigger>
             <SelectContent>
@@ -532,6 +561,98 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     You can add components to your app using the cli.
   </AlertDescription>
 </Alert>`,
+      },
+      {
+        title: 'All four states',
+        group: 'States',
+        preview: <AlertStatesDemo />,
+        code: `<Alert variant="info"><Info /><AlertTitle>Park opens at 10:00</AlertTitle><AlertDescription>Gates open one hour before the first show.</AlertDescription></Alert>
+<Alert variant="success"><CircleCheck /><AlertTitle>Booking confirmed</AlertTitle><AlertDescription>We sent your tickets to your email.</AlertDescription></Alert>
+<Alert variant="warning"><TriangleAlert /><AlertTitle>Long waits expected</AlertTitle><AlertDescription>Saturday is busy. Book a time slot to skip the queue.</AlertDescription></Alert>
+<Alert variant="error"><CircleAlert /><AlertTitle>Payment failed</AlertTitle><AlertDescription>Your card was declined. Try another payment method.</AlertDescription></Alert>`,
+      },
+      {
+        title: 'State reference',
+        group: 'States',
+        preview: <AlertStateTable />,
+        code: `// every state reads three Theme tokens
+// background    --feedback-<state>-subtle
+// border        --feedback-<state>-border
+// text + icon   --feedback-<state>-text
+// state = info | success | warning | error`,
+      },
+      {
+        title: 'With actions',
+        group: 'States',
+        preview: (
+          <div className="flex w-full max-w-md flex-col gap-3">
+            <Alert variant="warning">
+              <TriangleAlert />
+              <AlertTitle>Your session expires in 2 minutes</AlertTitle>
+              <AlertDescription>Extend it to keep your cart.</AlertDescription>
+              <AlertAction>
+                <Button size="sm" variant="ghost">Stay signed in</Button>
+                <Button size="sm" variant="link">Sign out</Button>
+              </AlertAction>
+            </Alert>
+            <Alert variant="error">
+              <CircleAlert />
+              <AlertTitle>We could not save your changes</AlertTitle>
+              <AlertDescription>Check your connection and try again.</AlertDescription>
+              <AlertAction>
+                <Button size="sm" variant="ghost">Try again</Button>
+                <Button size="sm" variant="link">Contact support</Button>
+              </AlertAction>
+            </Alert>
+          </div>
+        ),
+        code: `<Alert variant="warning">
+  <TriangleAlert />
+  <AlertTitle>Your session expires in 2 minutes</AlertTitle>
+  <AlertDescription>Extend it to keep your cart.</AlertDescription>
+  <AlertAction>
+    <Button size="sm" variant="ghost">Stay signed in</Button>
+    <Button size="sm" variant="link">Sign out</Button>
+  </AlertAction>
+</Alert>`,
+      },
+      {
+        title: 'Dismissible',
+        group: 'States',
+        preview: <DismissibleAlertDemo />,
+        code: `const [open, setOpen] = useState(true)
+
+{open && (
+  <Alert variant="success" onDismiss={() => setOpen(false)}>
+    <CircleCheck />
+    <AlertTitle>Profile saved</AlertTitle>
+  </Alert>
+)}`,
+      },
+      {
+        title: 'Title only and description only',
+        group: 'States',
+        preview: (
+          <div className="flex w-full max-w-md flex-col gap-3">
+            <Alert variant="info"><Info /><AlertTitle>Tickets are valid for one day</AlertTitle></Alert>
+            <Alert variant="success"><CircleCheck /><AlertDescription>Your email address was verified.</AlertDescription></Alert>
+          </div>
+        ),
+        code: `<Alert variant="info"><Info /><AlertTitle>Tickets are valid for one day</AlertTitle></Alert>
+<Alert variant="success"><CircleCheck /><AlertDescription>Your email address was verified.</AlertDescription></Alert>`,
+      },
+      {
+        title: 'In context: checkout',
+        group: 'Examples',
+        preview: <CheckoutAlertDemo />,
+        code: `<Card>
+  <CardHeader><CardTitle>Checkout</CardTitle></CardHeader>
+  <CardContent className="flex flex-col gap-3">
+    <Alert variant="warning">...</Alert>
+    <Field>...</Field>
+    <Alert variant="error">...</Alert>
+  </CardContent>
+</Card>`,
       },
       {
         title: 'Destructive',
@@ -913,8 +1034,58 @@ const APP = new Set([
   'radio-group', 'select', 'separator', 'skeleton', 'slider', 'spinner', 'switch', 'tabs', 'textarea',
 ])
 
-export const registry: Item[] = [...items, ...extra]
-  .filter((i) => i.id !== 'table')
-  .map((i) => ({ ...i, platforms: [...(i.id === 'drawer' ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])] as Platform[] }))
+// Not checked against the Figma kits yet, so they carry no kit tag.
+const NOT_IN_KITS = new Set(['table', 'data-table', 'native-select', 'typography', 'toggle', 'toggle-group', 'kbd', 'label', 'scroll-area', 'sheet', 'hover-card', 'menubar', 'resizable', 'sidebar', 'chart'])
+// Project layer: in the Figma kits but not part of shadcn. Which kit has them is decided in PROJECT_KITS.
+export const PROJECT_KITS: Record<string, Platform[]> = { counter: ['Web', 'App'], stepper: ['Web', 'App'], 'navigation-bar': ['Web', 'App'], footer: ['Web'], 'bottom-nav': ['Web', 'App'], 'selection-bar': ['Web'] }
+
+function DismissibleAlertDemo() {
+  const [open, setOpen] = useState(true)
+  return open ? (
+    <Alert variant="success" className="max-w-md" onDismiss={() => setOpen(false)}>
+      <CircleCheck />
+      <AlertTitle>Profile saved</AlertTitle>
+      <AlertDescription>Your changes are live.</AlertDescription>
+    </Alert>
+  ) : (
+    <Button variant="outline" onClick={() => setOpen(true)}>Show again</Button>
+  )
+}
+
+function CheckoutAlertDemo() {
+  return (
+    <Card className="w-full max-w-md">
+      <CardHeader>
+        <CardTitle>Checkout</CardTitle>
+        <CardDescription>2 adults, 1 child, Saturday</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <Alert variant="warning">
+          <TriangleAlert />
+          <AlertTitle>Saturday is busy</AlertTitle>
+          <AlertDescription>Only 12 tickets are left for this day.</AlertDescription>
+        </Alert>
+        <Field>
+          <FieldLabel htmlFor="co-email">Email</FieldLabel>
+          <Input id="co-email" defaultValue="you@example" aria-invalid />
+        </Field>
+        <Alert variant="error">
+          <CircleAlert />
+          <AlertTitle>Check your email address</AlertTitle>
+          <AlertDescription>It looks like the domain is missing.</AlertDescription>
+        </Alert>
+      </CardContent>
+      <CardFooter>
+        <Button>Pay now</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems]
+  .map((i) => (i.id === 'dialog' ? { ...i, examples: [...i.examples, ...dialogExamples()] } : i))
+  .map((i) => (componentProps[i.id] ? { ...i, props: componentProps[i.id] } : i))
+  .map((i) => (stateExamples[i.id] ? { ...i, examples: [...i.examples, ...stateExamples[i.id]] } : i))
+  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])] as Platform[] }))
   .sort((a, b) => a.title.localeCompare(b.title))
 export const byId: Record<string, Item> = Object.fromEntries(registry.map((i) => [i.id, i]))

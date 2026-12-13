@@ -1,69 +1,17 @@
+@import "./fonts.css";
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./tokens.css";
+@import "./kit.css";
 @import "./dark.css";
-
-/* dark: only for the docs site; anything inside [data-preview] stays light */
-@custom-variant dark (&:is([data-mode="dark"] *):not([data-preview] *));
-
-/*
- * shadcn/ui theme variables, pointed at the Figma Theme tokens.
- * Switching data-theme (legends | nickelodeon) or data-mode (light | dark) re-resolves everything.
- * Declared on [data-theme] too, so a scoped wrapper (e.g. the side-by-side previews) re-themes its subtree.
- */
-:root,
-[data-theme] {
-  --radius: var(--shape-radius-control-md);
-  --background: var(--surface-page);
-  --foreground: var(--text-primary);
-  --card: var(--surface-card);
-  --card-foreground: var(--text-primary);
-  --popover: var(--surface-card);
-  --popover-foreground: var(--text-primary);
-  --primary: var(--action-primary-default);
-  --primary-foreground: var(--action-primary-on);
-  --secondary: var(--action-secondary-default);
-  --secondary-foreground: var(--action-secondary-on);
-  --muted: var(--surface-muted);
-  --muted-foreground: var(--text-tertiary);
-  --accent: var(--surface-muted);
-  --accent-foreground: var(--text-primary);
-  --destructive: var(--feedback-error-default);
-  --border: var(--border-default);
-  --input: var(--border-strong);
-  --ring: var(--border-focus);
-}
 
 @theme inline {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     color-scheme: light;

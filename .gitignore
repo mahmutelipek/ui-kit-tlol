@@ -5,3 +5,12 @@ _to_delete
 .env
 .env.*
 *.log
+test-results
+playwright-report
+
+# Licensed brand fonts (Gotham, Neue Plak). Remove this line only if your font license allows publishing web files.
+public/fonts/
+
+# generated
+registry.json
+public/r

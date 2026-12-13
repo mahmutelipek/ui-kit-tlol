@@ -1,0 +1,54 @@
+/*
+ * Touch targets: on a touch screen (coarse pointer) every control can be hit in a 44 x 44 px area.
+ * Code only. Desktop sizes stay exactly as in the Figma kits.
+ *  1. Controls whose height comes from a token grow to 44 (their look changes a little).
+ *  2. Small controls keep their look and get an invisible 44 x 44 hit area around them.
+ */
+:root,
+[data-theme] {
+  --touch-target: 44px;
+}
+
+@media (pointer: coarse) {
+  :root,
+  [data-theme] {
+    --control-height-sm: var(--touch-target);
+    --control-height-md: var(--touch-target);
+    --dim-input-height-md: var(--touch-target);
+  }
+
+  [data-slot="button"][data-size="xs"],
+  [data-slot="button"][data-size="icon-xs"],
+  [data-slot="checkbox"],
+  [data-slot="radio-group-item"],
+  [data-slot="switch"],
+  [data-slot="tabs-trigger"],
+  [data-slot="pagination-link"] {
+    position: relative;
+  }
+
+  [data-slot="button"][data-size="xs"]::before,
+  [data-slot="button"][data-size="icon-xs"]::before,
+  [data-slot="checkbox"]::before,
+  [data-slot="radio-group-item"]::before,
+  [data-slot="switch"]::before,
+  [data-slot="tabs-trigger"]::before,
+  [data-slot="pagination-link"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--touch-target));
+    height: max(100%, var(--touch-target));
+    transform: translate(-50%, -50%);
+  }
+
+  [data-slot="toggle-group-item"] {
+    min-width: var(--touch-target);
+  }
+
+  /* radios are 16 px: rows need a 44 px pitch so each one gets its own 44 px area */
+  [data-slot="radio-group"] {
+    gap: calc(var(--touch-target) - 1rem);
+  }
+}

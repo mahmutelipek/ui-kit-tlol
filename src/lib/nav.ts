@@ -1,5 +1,5 @@
-import { registry } from '@/lib/registry'
-import { families } from '@/lib/cards'
+import { registry, PROJECT_KITS } from '@/lib/registry'
+import { families } from '@/projects/legends/cards-data'
 
 export type NavItem = { id: string; label: string }
 export type NavGroup = { title: string; items: NavItem[] }
@@ -9,6 +9,7 @@ export const nav: NavGroup[] = [
     title: 'Getting Started',
     items: [
       { id: '', label: 'Introduction' },
+      { id: 'setup', label: 'Setup' },
       { id: 'theming', label: 'Theming' },
     ],
   },
@@ -17,15 +18,21 @@ export const nav: NavGroup[] = [
     items: [
       { id: 'colors', label: 'Colors' },
       { id: 'radius', label: 'Radius' },
+      { id: 'states', label: 'States' },
+      { id: 'figma-coverage', label: 'Figma coverage' },
     ],
   },
   {
-    title: 'Cards',
-    items: [{ id: 'cards', label: 'Overview' }, ...families.map((f) => ({ id: f.id, label: f.title }))],
+    title: 'Custom Components',
+    items: [...families.map((f) => ({ id: f.id, label: f.title })), { id: 'badges', label: 'Badges' }, { id: 'store-badges', label: 'Store badges' }],
+  },
+  {
+    title: 'Project Components',
+    items: registry.filter((r) => r.id in PROJECT_KITS).map((r) => ({ id: r.id, label: r.title })),
   },
   {
     title: 'Components',
-    items: registry.map((r) => ({ id: r.id, label: r.title })),
+    items: registry.filter((r) => !(r.id in PROJECT_KITS)).map((r) => ({ id: r.id, label: r.title })),
   },
 ]
 

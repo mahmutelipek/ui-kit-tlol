@@ -1,0 +1,108 @@
+/*
+ * The kit's styles, in one file. A project imports this after Tailwind:
+ *   @import "tailwindcss"; @import "tw-animate-css"; @import "./kit/kit.css";
+ * It brings the Figma token mirror, the code-only theme fixes, the touch rules,
+ * the shadcn variables pointed at the Theme tokens, and the Tailwind color names.
+ */
+@import "./tokens.css";
+@import "./theme-fixes.css";
+@import "./touch.css";
+
+/*
+ * The kits have no dark mode. Components still carry a few dark: classes for the docs site, which sets data-mode="dark" on <html>.
+ * Declaring the variant like this stops them from following the visitor's system setting in a project that does not set that attribute.
+ */
+@custom-variant dark (&:is([data-mode="dark"] *):not([data-preview] *));
+
+/*
+ * shadcn/ui theme variables, pointed at the Figma Theme tokens.
+ * Switching data-theme (legends | nickelodeon) or data-mode (light | dark) re-resolves everything.
+ * Declared on [data-theme] too, so a scoped wrapper (e.g. the side-by-side previews) re-themes its subtree.
+ */
+:root,
+[data-theme] {
+  --radius: var(--shape-radius-control-md);
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--action-primary-default);
+  --primary-foreground: var(--action-primary-on);
+  --secondary: var(--action-secondary-default);
+  --secondary-foreground: var(--action-secondary-on);
+  --secondary-foreground-hover: var(--action-secondary-on-hover);
+  --secondary-foreground-pressed: color-mix(in oklab, var(--action-secondary-on-hover) 70%, black); /* keeps 4.5:1 on the pressed background */
+  --muted: var(--surface-muted);
+  --muted-foreground: color-mix(in srgb, var(--text-tertiary) 75%, var(--text-secondary)); /* a touch darker so it stays at 4.5:1 on --muted */
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--feedback-error-default);
+  --destructive-hover: var(--feedback-error-hover);
+  --destructive-pressed: var(--feedback-error-pressed);
+  --border: var(--border-default);
+  --input: var(--border-strong);
+  --ring: var(--border-focus);
+  /* charts: first series follows the theme, the rest are fixed primitives */
+  --chart-1: var(--action-primary-default);
+  --chart-2: var(--color-turquoise-500);
+  --chart-3: var(--color-pink-500);
+  --chart-4: var(--color-warning-500);
+  --chart-5: var(--color-success-600);
+  /* sidebar */
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--action-primary-default);
+  --sidebar-primary-foreground: var(--action-primary-on);
+  --sidebar-accent: var(--surface-muted);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-default);
+  --sidebar-ring: var(--border-focus);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-foreground-hover: var(--secondary-foreground-hover);
+  --color-secondary-foreground-pressed: var(--secondary-foreground-pressed);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-pressed: var(--secondary-pressed);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-pressed: var(--destructive-pressed);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

@@ -56,7 +56,7 @@ function ComboboxDemo() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" aria-expanded={open} className="w-[220px] justify-between font-normal">
+        <Button variant="outline" role="combobox" aria-label="Framework" aria-expanded={open} className="w-[220px] justify-between font-normal">
           {value || 'Select framework...'}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -340,7 +340,7 @@ const [date, setDate] = useState<Date | undefined>(new Date())
         <Collapsible className="flex w-[320px] flex-col gap-2">
           <div className="flex items-center justify-between gap-4">
             <h4 className="text-sm font-semibold">3 items in your cart</h4>
-            <CollapsibleTrigger asChild><Button variant="ghost" size="icon-sm"><ChevronsUpDown /></Button></CollapsibleTrigger>
+            <CollapsibleTrigger asChild><Button variant="ghost" size="icon-sm" aria-label="Toggle items"><ChevronsUpDown /></Button></CollapsibleTrigger>
           </div>
           <div className="rounded-md border px-4 py-2 font-mono text-sm">Family pass</div>
           <CollapsibleContent className="flex flex-col gap-2">
@@ -368,7 +368,7 @@ const [date, setDate] = useState<Date | undefined>(new Date())
     id: 'combobox', title: 'Combobox', description: 'Autocomplete input and command palette with a list of suggestions.', deps: 'radix-ui cmdk', file: 'command popover',
     usage: `// Compose Popover + Command
 <Popover>
-  <PopoverTrigger asChild><Button variant="outline" role="combobox">Select...</Button></PopoverTrigger>
+  <PopoverTrigger asChild><Button variant="outline" role="combobox" aria-label="Framework">Select...</Button></PopoverTrigger>
   <PopoverContent className="p-0">
     <Command>
       <CommandInput placeholder="Search..." />
@@ -390,7 +390,7 @@ export function Combobox() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" className="w-[220px] justify-between">
+        <Button variant="outline" role="combobox" aria-label="Framework" className="w-[220px] justify-between">
           {value || "Select framework..."}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -738,7 +738,7 @@ const invalid = submitted && !/^\\S+@\\S+\\.\\S+$/.test(email)
     examples: [{
       title: 'Default',
       preview: (
-        <InputOTP maxLength={6}>
+        <InputOTP maxLength={6} aria-label="One-time code">
           <InputOTPGroup>
             {[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} />)}
           </InputOTPGroup>
@@ -925,8 +925,8 @@ const invalid = submitted && !/^\\S+@\\S+\\.\\S+$/.test(email)
 <Progress value={33} />`,
     examples: [{
       title: 'Default',
-      preview: <Progress value={60} className="w-[60%]" />,
-      code: `<Progress value={60} className="w-[60%]" />`,
+      preview: <Progress value={60} aria-label="Upload progress" className="w-[60%]" />,
+      code: `<Progress value={60} aria-label="Upload progress" className="w-[60%]" />`,
     }],
   },
   {
@@ -935,8 +935,8 @@ const invalid = submitted && !/^\\S+@\\S+\\.\\S+$/.test(email)
 
 <Slider defaultValue={[33]} max={100} step={1} />`,
     examples: [
-      { title: 'Default', preview: <Slider defaultValue={[50]} max={100} step={1} className="w-[60%]" />, code: `<Slider defaultValue={[50]} max={100} step={1} className="w-[60%]" />` },
-      { title: 'Range', preview: <Slider defaultValue={[25, 75]} max={100} step={1} className="w-[60%]" />, code: `<Slider defaultValue={[25, 75]} max={100} step={1} className="w-[60%]" />` },
+      { title: 'Default', preview: <Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" className="w-[60%]" />, code: `<Slider defaultValue={[50]} max={100} step={1} aria-label="Volume" className="w-[60%]" />` },
+      { title: 'Range', preview: <Slider defaultValue={[25, 75]} max={100} step={1} aria-label="Price range" className="w-[60%]" />, code: `<Slider defaultValue={[25, 75]} max={100} step={1} aria-label="Price range" className="w-[60%]" />` },
     ],
   },
   {
@@ -948,26 +948,39 @@ import { Toaster } from "@/components/ui/sonner"
 <Toaster />
 
 toast("Event has been created")`,
-    examples: [{
-      title: 'Default',
-      preview: (
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => toast('Event has been created', { description: 'Sunday, December 03, 2023 at 9:00 AM' })}>Show toast</Button>
-          <Button variant="outline" onClick={() => toast.success('Tickets booked')}>Success</Button>
-          <Button variant="outline" onClick={() => toast.error('Payment failed')}>Error</Button>
-        </div>
-      ),
-      code: `<Button
-  variant="outline"
-  onClick={() =>
-    toast("Event has been created", {
-      description: "Sunday, December 03, 2023 at 9:00 AM",
-    })
-  }
->
-  Show toast
-</Button>`,
-    }],
+    examples: [
+      {
+        title: 'Default',
+        preview: (
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => toast('Event has been created', { description: 'Sunday, December 03, 2023 at 9:00 AM' })}>Show toast</Button>
+            <Button variant="outline" onClick={() => toast.success('Tickets booked')}>Success</Button>
+            <Button variant="outline" onClick={() => toast.warning('Long waits expected')}>Warning</Button>
+            <Button variant="outline" onClick={() => toast.error('Payment failed')}>Error</Button>
+            <Button variant="outline" onClick={() => toast.info('Park opens at 10:00')}>Info</Button>
+          </div>
+        ),
+        code: `toast("Event has been created", { description: "Sunday, December 03, 2023 at 9:00 AM" })
+toast.success("Tickets booked")
+toast.warning("Long waits expected")
+toast.error("Payment failed")
+toast.info("Park opens at 10:00")`,
+      },
+      {
+        title: 'With action',
+        preview: (
+          <Button
+            variant="outline"
+            onClick={() => toast.success('Ticket removed', { action: { label: 'Undo', onClick: () => toast('Ticket restored') } })}
+          >
+            Remove ticket
+          </Button>
+        ),
+        code: `toast.success("Ticket removed", {
+  action: { label: "Undo", onClick: () => toast("Ticket restored") },
+})`,
+      },
+    ],
   },
   {
     id: 'spinner', title: 'Spinner', description: 'An indicator that can be used to show a loading state.', deps: 'lucide-react', file: 'spinner',

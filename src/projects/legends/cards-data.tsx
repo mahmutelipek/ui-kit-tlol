@@ -121,15 +121,15 @@ export const families: Family[] = [
 export const byFamily: Record<string, Family> = Object.fromEntries(families.map((f) => [f.id, f]))
 
 type Mod = { title: string; default: ComponentType }
-const mods = import.meta.glob<Mod>('/src/cards/*/*.tsx', { eager: true })
-const raws = import.meta.glob<string>('/src/cards/*/*.tsx', { eager: true, query: '?raw', import: 'default' })
+const mods = import.meta.glob<Mod>('/src/projects/*/cards/*/*.tsx', { eager: true })
+const raws = import.meta.glob<string>('/src/projects/*/cards/*/*.tsx', { eager: true, query: '?raw', import: 'default' })
 
 const dir: Record<string, string> = { base: 'cards-base', media: 'cards-media', product: 'cards-product', event: 'cards-event', ticket: 'cards-ticket', info: 'cards-info' }
 
 export type CardExample = { title: string; Demo: ComponentType; code: string }
 export const examplesOf = (familyId: string): CardExample[] =>
   Object.keys(mods)
-    .filter((p) => dir[p.split('/')[3]] === familyId)
+    .filter((p) => dir[p.split('/cards/')[1].split('/')[0]] === familyId)
     .sort()
     .map((p) => ({ title: mods[p].title, Demo: mods[p].default, code: raws[p] }))
 

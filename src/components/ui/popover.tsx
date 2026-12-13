@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { usePortalContainer } from "@/components/light-scope"
+import { usePortalContainer } from "@/components/portal-container"
 import { cn } from "@/lib/utils"
 import { Popover as PopoverPrimitive } from "radix-ui"
 

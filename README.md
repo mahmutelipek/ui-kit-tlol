@@ -4,11 +4,68 @@ shadcn/ui, themed for The Land of Legends. Real shadcn components (`src/componen
 
 Colors and radius come from the Figma variables (Foundations file), through the standard shadcn CSS variables:
 
-- `tokens/tokens.mjs` mirrors the Figma variables; `npm run tokens` generates `src/styles/tokens.css`.
-- `src/styles/index.css` points `--primary`, `--background`, `--radius` ... at the Theme tokens.
-- `data-theme="legends" | "nickelodeon"` switches theme, `data-mode="light" | "dark"` switches mode (dark values are code-only, `src/styles/dark.css`).
+- `tokens/tokens.mjs` mirrors the Figma variables; `npm run tokens` generates `src/styles/tokens.css` and `src/themes.generated.ts`.
+- `src/styles/kit.css` is the kit's styles in one file. It points `--primary`, `--background`, `--radius` ... at the Theme tokens. `src/styles/index.css` is the docs site on top of it.
+- `data-theme="<id>"` switches theme. The themes are one list at the bottom of `tokens/tokens.mjs`. `data-mode="light" | "dark"` switches the docs site only (`src/styles/dark.css`). The kits have one look and no dark mode, and previews always use `KitScope`.
+
+## Layout
+
+| Where | What |
+|---|---|
+| `src/components/ui`, `src/components/project`, `src/components/dialogs` | The kit. Knows no project and no theme by name. |
+| `tokens/`, `src/styles/kit.css`, `touch.css`, `theme-fixes.css` | Design values and the styles that read them. |
+| `src/projects/legends/` | Everything of one project: logo, cards, store badges, dialog examples with real copy. |
+| `src/project.ts` | Which project the docs site shows. |
+| `src/lib`, `src/pages`, `src/App.tsx` | The docs site. |
+
+`tests/boundaries.spec.ts` keeps this true: the kit may not import the docs site or a project.
+
+## Add a project theme
+
+1. In `tokens/tokens.mjs` write only the values that differ from the base theme (like `themeNickelodeon`).
+2. Add one line to the `themes` list at the bottom of the file: `id`, `label`, `scale` (its brand color scale).
+3. `npm run tokens`. The tokens, the theme picker, the previews and the tests pick it up. Code-only fixes go to `src/styles/theme-fixes.css` under `[data-theme="<id>"]`.
+
+## Use the kit in another project
+
+The build writes a shadcn registry to `dist/r/` (and `public/r/`). Set the address it will be served from, then build:
+
+```bash
+REGISTRY_URL=https://ui.example.com npm run build
+# in the other project (shadcn set up once):
+npx shadcn@latest add https://ui.example.com/r/kit-styles.json
+npx shadcn@latest add https://ui.example.com/r/button.json
+```
+
+Then `@import "./kit/kit.css";` after Tailwind. Without `REGISTRY_URL` the addresses point to `http://localhost:4173` (`npm run preview`).
 
 ```bash
 npm install
 npm run dev
 ```
+
+## Fonts
+
+Legends uses Gotham, Nickelodeon uses Neue Plak. Both are licensed fonts, so the web files are **not** in git (`public/fonts/` is in `.gitignore`).
+Put these files in `public/fonts/` (see `src/styles/fonts.css`): `gotham-300.woff2`, `gotham-400.woff2`, `gotham-500.woff2`, `gotham-700.woff2`, `neue-plak-600.woff2`.
+Without them the site falls back to the system font stack.
+If your license allows publishing, delete the `public/fonts/` line from `.gitignore`.
+
+## Tests
+
+```bash
+npx playwright install chromium   # once (or set CHROME_PATH to an installed Chrome)
+npm test                          # builds, serves the build and runs everything
+npm run test:a11y                 # only the axe accessibility scan
+npm run test:pages                # only the "every page opens cleanly" run
+```
+
+What is covered: every docs page in both themes at 1440 / 820 / 390 px (no console errors, no horizontal overflow), the four site languages,
+focus rings (no default browser outline), core behaviour (theme and mode, search, dialog, sheet, select, tabs, switch, menus) and an
+axe WCAG 2 A/AA scan of every component preview in both themes, page titles / 404 / previous-next links, a check that no page shows an untranslated string in TR, RU or DE, and a States parity check: real hover, pressed and keyboard focus must look the same as the cells on the States page.
+
+`tests/project.spec.ts` covers the project components (Counter, Stepper, Navigation Bar, Footer, Bottom Nav, Selection Bar). They live in `src/components/project/` and are listed under Project Components in the docs. The Figma coverage page lists where code and Figma differ.
+
+Touch screens: `src/styles/touch.css` gives every control a 44 px hit area when the pointer is coarse (`--touch-target`). Desktop sizes are unchanged. `tests/touch.spec.ts` probes the hit areas on a phone.
+
+`tests/boundaries.spec.ts` needs no browser: it reads the source (kit imports, theme list, registry closure). To also run Firefox and WebKit: `npx playwright install firefox webkit` and `BROWSERS=all npm test`.

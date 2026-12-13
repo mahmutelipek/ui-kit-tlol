@@ -1,6 +1,6 @@
 /*
  * Dark mode for the DOCS SITE only (code-only: the Figma Theme collection has no dark mode).
- * It is applied on <html> alone. Components are previewed inside <LightScope>, whose
+ * It is applied on <html> alone. Components are previewed inside <KitScope>, whose
  * data-theme elements re-declare the light tokens, so they stay light.
  * Only semantic Theme tokens are overridden, built from the existing primitive scales.
  * Components follow automatically because they alias the Theme tokens.

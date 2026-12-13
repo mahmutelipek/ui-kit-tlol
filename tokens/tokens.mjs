@@ -758,3 +758,10 @@ toast-bg:surface-inverse
 toast-text:text-inverse
 toast-radius:shape-radius-popover
 `;
+
+// The list of themes. The first one is the base and carries the full set. Every other theme lists only what it overrides.
+// scale is the name of the brand color scale in primitives (--color-<scale>-500). To add a project theme: write its overrides above (like themeNickelodeon), then add one line here.
+export const themes = [
+  { id: 'legends', label: 'Legends', scale: 'brand', tokens: themeLegends },
+  { id: 'nickelodeon', label: 'Nickelodeon', scale: 'nick-purple', tokens: themeNickelodeon },
+];

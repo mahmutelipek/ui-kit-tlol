@@ -1,0 +1,35 @@
+/*
+ * Theme layer that sits on top of the Figma mirror (tokens.css). Code only, nothing here is in Figma yet.
+ *  1. Text on a secondary surface uses the 600 step of the secondary color, not black.
+ *  2. Control borders (--input) are never the same as the divider border (Nickelodeon had gray-200 for both).
+ *  3. One focus style: solid border in --border-focus plus a soft 3px halo of the same color.
+ *  4. Hover and pressed states come from the action tokens, not from opacity.
+ */
+:root,
+[data-theme="legends"] {
+  --action-secondary-on: var(--color-brand-600);
+  --action-secondary-on-hover: var(--color-brand-700);
+}
+[data-theme="nickelodeon"] {
+  --border-strong: var(--color-gray-300);
+  /* secondary is a purple tint in both themes, text is its 600 */
+  --action-secondary-default: var(--color-nick-purple-100);
+  --action-secondary-hover: var(--color-nick-purple-200);
+  --action-secondary-pressed: var(--color-nick-purple-300);
+  --action-secondary-on: var(--color-nick-purple-600);
+  --action-secondary-on-hover: var(--color-nick-purple-700);
+}
+
+:root,
+[data-theme] {
+  --focus-ring: color-mix(in oklab, var(--border-focus) 28%, transparent);
+  --primary-hover: var(--action-primary-hover);
+  --primary-pressed: var(--action-primary-pressed);
+  --secondary-hover: var(--action-secondary-hover);
+  --secondary-pressed: var(--action-secondary-pressed);
+}
+
+/* dark docs shell: secondary surface is dark, text stays light */
+:root[data-mode="dark"] {
+  --action-secondary-on-hover: var(--color-gray-50);
+}
