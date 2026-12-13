@@ -1,9 +1,10 @@
-import { CodeBlock, ComponentPreview, H2, H3, P, PageIntro } from '@/components/docs'
+import { CodeBlock, ComponentPreview, PageBlockPreview, H2, H3, P, PageIntro } from '@/components/docs'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { PROJECT_KITS, type Item } from '@/lib/registry'
 import { BLOCK_IDS } from '@/lib/registry-blocks'
+import { PAGE_IDS } from '@/lib/registry-pages'
 import { registryNames } from '@/registry-names.generated'
 import { Rich, useT } from '@/lib/i18n'
 
@@ -24,17 +25,18 @@ export function ComponentPage({ item }: { item: Item }) {
   const main = item.examples[0]
   const name = item.file || item.id
   const inRegistry = registryNames.has(name)
-  const isBlock = BLOCK_IDS.has(item.id)
-  const dir = isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
+  const isPage = PAGE_IDS.has(item.id)
+  const isBlock = BLOCK_IDS.has(item.id) || isPage
+  const dir = isPage ? 'blocks/pages' : isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
   const rest = item.examples.slice(1)
   return (
     <>
-      <PageIntro crumbs={['Docs', isBlock ? 'Blocks' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
+      <PageIntro crumbs={['Docs', isPage ? 'Blocks' : isBlock ? 'Block Parts' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
         <div className="flex gap-2 pt-1">
           {item.platforms?.map((p) => <Badge key={p} variant="secondary">{t(`${p} kit`)}</Badge>)}
         </div>
       </PageIntro>
-      <ComponentPreview preview={main.preview} code={main.code} />
+      {item.page ? <PageBlockPreview page={item.page} /> : <ComponentPreview preview={main.preview} code={main.code} />}
 
       {inRegistry || item.file ? <><H2 id="installation">Installation</H2>
       <Tabs defaultValue="cli" className="mt-4 gap-0">

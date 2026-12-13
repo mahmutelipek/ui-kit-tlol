@@ -45,4 +45,4 @@ function Counter({
   )
 }
 
-export { Counter }
+export { Counter, type CounterProps }

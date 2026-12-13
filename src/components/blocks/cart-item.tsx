@@ -45,4 +45,4 @@ function CartItem({ className, title, description, image, price, quantity, onQua
   )
 }
 
-export { CartItem }
+export { CartItem, type CartItemProps }

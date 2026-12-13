@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Page blocks (`src/components/blocks/pages`): Login Page, Signup Page, Login Split, Signup Split, OTP Verify, Forgot Password, App Shell, Dashboard, Product List, Product Detail, Cart Page, Checkout Page, Order Success Page, Orders Page, Account Settings, Pricing Plans. Each is a whole page built from the parts, with data and handlers as props. They are in the registry as `registry:block`.
+- The docs show a page block in a frame, with its own source in the Code tab. The demos, the page code and the chart library load only when a page block is opened.
+- The earlier 15 blocks are now called Block Parts in the docs. Their names and install commands did not change.
+- Product Card has a `relative` root, so a badge sits on its own card.
+
 ## 0.3.2
 
 - On Vercel the registry addresses use the project's production address by themselves. Before, a deploy without `REGISTRY_URL` pointed every install at localhost.

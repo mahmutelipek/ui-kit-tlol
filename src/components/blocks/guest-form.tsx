@@ -71,4 +71,4 @@ function GuestForm({ className, guests, errors = {}, genders = defaultGenders, l
   )
 }
 
-export { GuestForm, type Guest }
+export { GuestForm, type Guest, type GuestFormProps }

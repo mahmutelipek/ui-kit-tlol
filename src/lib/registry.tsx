@@ -30,6 +30,7 @@ import { moreItems } from '@/lib/registry-more'
 import { newItems } from '@/lib/registry-new'
 import { projectItems } from '@/lib/registry-project'
 import { BLOCK_IDS, blockItems } from '@/lib/registry-blocks'
+import { PAGE_IDS, pageItems } from '@/lib/registry-pages'
 import { stateExamples } from '@/lib/registry-states'
 import { componentProps, type Prop } from '@/lib/registry-props'
 
@@ -45,6 +46,8 @@ export type Item = {
   file: string
   usage: string
   examples: Example[]
+  /** A page block: shown in a framed preview of this height, with its own source loaded when needed. */
+  page?: { height: number; Demo: () => ReactNode; source: () => Promise<string> }
 }
 
 const items: Item[] = [
@@ -1083,10 +1086,10 @@ function CheckoutAlertDemo() {
   )
 }
 
-export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems]
+export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems, ...pageItems]
   .map((i) => (i.id === 'dialog' ? { ...i, examples: [...i.examples, ...dialogExamples()] } : i))
   .map((i) => (componentProps[i.id] ? { ...i, props: componentProps[i.id] } : i))
   .map((i) => (stateExamples[i.id] ? { ...i, examples: [...i.examples, ...stateExamples[i.id]] } : i))
-  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? (BLOCK_IDS.has(i.id) ? [] : [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])]) as Platform[] }))
+  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? (BLOCK_IDS.has(i.id) || PAGE_IDS.has(i.id) ? [] : [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])]) as Platform[] }))
   .sort((a, b) => a.title.localeCompare(b.title))
 export const byId: Record<string, Item> = Object.fromEntries(registry.map((i) => [i.id, i]))

@@ -15,6 +15,7 @@ import { LANGS, translate, useT } from '@/lib/i18n'
 import { allItems, nav } from '@/lib/nav'
 import { byId } from '@/lib/registry'
 import { ComponentPage, tocFor } from '@/pages/ComponentPage'
+import { PAGE_IDS } from '@/lib/registry-pages'
 import { Colors, Home, NotFound, Radius, Theming } from '@/pages/Pages'
 import { SetupPage, setupToc } from '@/pages/Setup'
 import { StatesPage, statesToc } from '@/pages/States'
@@ -189,7 +190,7 @@ export function App() {
               <ScrollArea className="h-full py-6 pr-4"><SidebarNav id={id} /></ScrollArea>
             </aside>
             <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 py-6 outline-none lg:py-8 xl:px-8">
-              <div className={cn('mx-auto', id === 'states' ? 'max-w-4xl' : 'max-w-2xl')}>
+              <div className={cn('mx-auto', id === 'states' ? 'max-w-4xl' : PAGE_IDS.has(id) ? 'max-w-5xl' : 'max-w-2xl')}>
                 {page}
                 {known && (prev || next) && (
                   <nav aria-label={t('Page navigation')} className="mt-16 flex items-center justify-between gap-4 border-t pt-6">

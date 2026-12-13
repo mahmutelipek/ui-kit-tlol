@@ -20,7 +20,7 @@ import { VariantPicker } from '@/components/blocks/variant-picker'
 import type { Item } from '@/lib/registry'
 
 // Sample pictures are drawn here, so the examples need no files and no network.
-const pic = (a: string, b: string) =>
+export const pic = (a: string, b: string) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><circle cx="240" cy="60" r="34" fill="#fff" fill-opacity=".35"/><path d="M0 200 L90 110 L150 160 L220 90 L320 200 Z" fill="#fff" fill-opacity=".3"/></svg>`)}`
 // Links inside the examples keep the kit's focus ring.
 const link = 'rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-(--focus-ring)'

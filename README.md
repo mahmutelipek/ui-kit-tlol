@@ -24,6 +24,10 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 `src/components/blocks/` holds ready-made sections built from the kit, for selling tickets or any other product: Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form and Order Card. The Checkout Flow page shows how they fit together. Every word they show, including the words only screen readers read, has a default in English and a prop to replace it (`labels`, `submitLabel`, `wasLabel` ...). They hold no data and no payment code: the Payment Form only collects values, so hand the card fields to your payment provider's hosted fields. Install one with `npx shadcn@latest add <url>/r/product-card.json`; it brings the components it needs. `tests/blocks.spec.ts` uses them like a person would.
 
+### Page blocks
+
+`src/components/blocks/pages/` holds whole pages made of the parts above: Login Page, Signup Page, Login Split, Signup Split, OTP Verify, Forgot Password, App Shell, Dashboard, Product List, Product Detail, Cart Page, Checkout Page, Order Success Page, Orders Page, Account Settings and Pricing Plans. The auth pages, the splits and the App Shell fill the height of their parent, so put them in a box with a height (or in a full screen route). The other pages are as tall as their content. Its layout follows the width of its own box (container queries), not the window, so it also works inside a panel. It holds no data: lists, prices and handlers come in as props. `npx shadcn@latest add <url>/r/dashboard.json` brings the page and every part it uses. `tests/blocks-pages.spec.ts` uses them like a person would.
+
 ## Add a project theme
 
 1. In `tokens/tokens.mjs` write only the values that differ from the base theme (like `themeNickelodeon`).

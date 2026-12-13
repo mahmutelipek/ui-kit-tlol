@@ -62,4 +62,4 @@ function OrderSummary({ className, title = "Order summary", lines, discounts = [
   )
 }
 
-export { OrderSummary, type SummaryLine }
+export { OrderSummary, type SummaryLine, type OrderSummaryProps }

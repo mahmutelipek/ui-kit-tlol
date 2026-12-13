@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { useT } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
@@ -43,6 +43,35 @@ export function ComponentPreview({ preview, code, align = 'center' }: { preview:
       </TabsContent>
       <TabsContent value="code" className="m-0">
         <CodeBlock code={code} className="min-h-[260px]" />
+      </TabsContent>
+    </Tabs>
+  )
+}
+
+/** A page block in a frame of fixed height. The page scrolls inside it, and its own container width decides the layout. */
+export function PageBlockPreview({ page }: { page: { height: number; Demo: () => ReactNode; source: () => Promise<string> } }) {
+  const t = useT()
+  const [tab, setTab] = useState('preview')
+  const [code, setCode] = useState<string>()
+  useEffect(() => {
+    if (tab === 'code' && code === undefined) page.source().then(setCode, () => setCode(''))
+  }, [tab, code, page])
+  const Demo = page.Demo
+  return (
+    <Tabs value={tab} onValueChange={setTab} className="relative mt-4 mb-6 gap-0">
+      <TabsList className="mb-2 justify-start">
+        <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
+        <TabsTrigger value="code">{t('Code')}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="preview" className="m-0">
+        <div data-page-frame className="w-full overflow-hidden rounded-lg border" style={{ height: page.height }}>
+          <KitScope className="relative h-full w-full overflow-auto [transform:translateZ(0)]">
+            <Demo />
+          </KitScope>
+        </div>
+      </TabsContent>
+      <TabsContent value="code" className="m-0">
+        <CodeBlock code={code ?? ''} className="[&_pre]:max-h-[560px]" />
       </TabsContent>
     </Tabs>
   )

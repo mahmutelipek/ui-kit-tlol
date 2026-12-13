@@ -32,4 +32,4 @@ function OrderConfirmation({ className, title = "Thank you", description, refere
   )
 }
 
-export { OrderConfirmation }
+export { OrderConfirmation, type OrderConfirmationProps }

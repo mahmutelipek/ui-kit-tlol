@@ -1,5 +1,6 @@
 import { registry, PROJECT_KITS } from '@/lib/registry'
 import { BLOCK_IDS } from '@/lib/registry-blocks'
+import { PAGE_IDS } from '@/lib/registry-pages'
 import { families } from '@/projects/legends/cards-data'
 
 export type NavItem = { id: string; label: string }
@@ -33,11 +34,15 @@ export const nav: NavGroup[] = [
   },
   {
     title: 'Blocks',
+    items: registry.filter((r) => PAGE_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
+  },
+  {
+    title: 'Block Parts',
     items: registry.filter((r) => BLOCK_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
   },
   {
     title: 'Components',
-    items: registry.filter((r) => !(r.id in PROJECT_KITS) && !BLOCK_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
+    items: registry.filter((r) => !(r.id in PROJECT_KITS) && !BLOCK_IDS.has(r.id) && !PAGE_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
   },
 ]
 

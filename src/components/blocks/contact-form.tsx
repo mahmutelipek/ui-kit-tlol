@@ -49,4 +49,4 @@ function ContactForm({ className, title, description, errors = {}, defaultValues
   )
 }
 
-export { ContactForm, type ContactFields }
+export { ContactForm, type ContactFields, type ContactFormProps }

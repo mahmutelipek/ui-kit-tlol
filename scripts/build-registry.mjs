@@ -58,6 +58,7 @@ const addDir = (dir, type, targetDir) => {
 addDir('src/components/ui', 'registry:ui');
 addDir('src/components/project', 'registry:component', 'components/project');
 addDir('src/components/blocks', 'registry:block', 'components/blocks');
+addDir('src/components/blocks/pages', 'registry:block', 'components/blocks/pages');
 
 for (const h of Object.values(helpers)) {
   const { dependencies, registryDependencies } = analyse(readFileSync(h.path, 'utf8'));

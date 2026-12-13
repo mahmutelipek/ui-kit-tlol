@@ -83,4 +83,4 @@ function PaymentForm({ className, methods, method, onMethodChange, consents = []
   )
 }
 
-export { PaymentForm, type PaymentMethod, type Consent }
+export { PaymentForm, type PaymentMethod, type Consent, type PaymentFormProps }

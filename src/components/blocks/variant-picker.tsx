@@ -50,4 +50,4 @@ function VariantPicker({ className, options, label, appearance = "cards", ...pro
   )
 }
 
-export { VariantPicker, type VariantOption }
+export { VariantPicker, type VariantOption, type VariantPickerProps }

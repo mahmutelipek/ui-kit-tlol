@@ -37,7 +37,7 @@ function ProductCard({
 }: ProductCardProps) {
   const horizontal = orientation === "horizontal"
   return (
-    <Card data-slot="product-card" data-orientation={orientation} className={cn("gap-0 overflow-hidden p-0", horizontal && "@container flex-row", className)} {...props}>
+    <Card data-slot="product-card" data-orientation={orientation} className={cn("relative gap-0 overflow-hidden p-0", horizontal && "@container flex-row", className)} {...props}>
       {image && (
         <div className={cn("relative shrink-0 bg-muted", horizontal ? "w-2/5" : "aspect-[16/10] w-full")}>
           <img src={image.src} alt={image.alt ?? ""} className="size-full object-cover" loading="lazy" />
@@ -73,4 +73,4 @@ function ProductCard({
   )
 }
 
-export { ProductCard, type Feature }
+export { ProductCard, type Feature, type ProductCardProps }

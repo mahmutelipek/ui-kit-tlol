@@ -38,4 +38,4 @@ function CouponForm({ className, value, onValueChange, onApply, onRemove, applie
   )
 }
 
-export { CouponForm }
+export { CouponForm, type CouponFormProps }

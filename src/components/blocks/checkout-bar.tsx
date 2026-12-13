@@ -31,4 +31,4 @@ function CheckoutBar({ className, label = "Subtotal", amount, compareAt, currenc
   )
 }
 
-export { CheckoutBar }
+export { CheckoutBar, type CheckoutBarProps }

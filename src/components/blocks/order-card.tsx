@@ -39,4 +39,4 @@ function OrderCard({ className, reference, date, summary, status, total, currenc
   )
 }
 
-export { OrderCard }
+export { OrderCard, type OrderCardProps }
