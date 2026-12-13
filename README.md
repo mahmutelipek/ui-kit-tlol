@@ -46,10 +46,9 @@ npm run dev
 
 ## Fonts
 
-Legends uses Gotham, Nickelodeon uses Neue Plak. Both are licensed fonts, so the web files are **not** in git (`public/fonts/` is in `.gitignore`).
-Put these files in `public/fonts/` (see `src/styles/fonts.css`): `gotham-300.woff2`, `gotham-400.woff2`, `gotham-500.woff2`, `gotham-700.woff2`, `neue-plak-600.woff2`.
-Without them the site falls back to the system font stack.
-If your license allows publishing, delete the `public/fonts/` line from `.gitignore`.
+Legends uses Gotham, Nickelodeon uses Neue Plak. Both are licensed brand fonts. The web files are in `public/fonts/` and are tracked in git: `gotham-300.woff2`, `gotham-400.woff2`, `gotham-500.woff2`, `gotham-700.woff2`, `neue-plak-600.woff2` (declared in `src/styles/fonts.css`).
+Keep the repository **private**, or make sure your font license allows publishing web files, before you share it. To stop tracking them, add `public/fonts/` back to `.gitignore`.
+Without the files the site falls back to the system font stack.
 
 ## Tests
 
