@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- More Components (`src/components/extras`): Combobox, Multi Select, Date Picker (and Date Range Picker), File Upload, Rating, Timeline, Split Button, Stat Card, Progress Circle, Password Input, Copy Button, Chat Message, Prompt Input, Thinking Indicator. They are built from the kit's own parts, are in the registry as `registry:component`, and every word they show is a prop.
+- The test that keeps words out of the code now covers `extras` too.
+
 ## 0.4.0
 
 - Page blocks (`src/components/blocks/pages`): Login Page, Signup Page, Login Split, Signup Split, OTP Verify, Forgot Password, App Shell, Dashboard, Product List, Product Detail, Cart Page, Checkout Page, Order Success Page, Orders Page, Account Settings, Pricing Plans. Each is a whole page built from the parts, with data and handlers as props. They are in the registry as `registry:block`.

@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { PROJECT_KITS, type Item } from '@/lib/registry'
 import { BLOCK_IDS } from '@/lib/registry-blocks'
 import { PAGE_IDS } from '@/lib/registry-pages'
+import { EXTRA_IDS } from '@/lib/registry-extras'
 import { registryNames } from '@/registry-names.generated'
 import { Rich, useT } from '@/lib/i18n'
 
@@ -27,11 +28,12 @@ export function ComponentPage({ item }: { item: Item }) {
   const inRegistry = registryNames.has(name)
   const isPage = PAGE_IDS.has(item.id)
   const isBlock = BLOCK_IDS.has(item.id) || isPage
-  const dir = isPage ? 'blocks/pages' : isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
+  const isExtra = EXTRA_IDS.has(item.id)
+  const dir = isExtra ? 'extras' : isPage ? 'blocks/pages' : isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
   const rest = item.examples.slice(1)
   return (
     <>
-      <PageIntro crumbs={['Docs', isPage ? 'Blocks' : isBlock ? 'Block Parts' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
+      <PageIntro crumbs={['Docs', isExtra ? 'More Components' : isPage ? 'Blocks' : isBlock ? 'Block Parts' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
         <div className="flex gap-2 pt-1">
           {item.platforms?.map((p) => <Badge key={p} variant="secondary">{t(`${p} kit`)}</Badge>)}
         </div>

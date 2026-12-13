@@ -11,9 +11,9 @@ const walk = (dir: string): string[] =>
   })
 const imports = (file: string) => !/\.tsx?$/.test(file) ? [] : [...readFileSync(file, 'utf8').matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)].map((m) => m[1])
 
-const kitDirs = ['src/components/ui', 'src/components/project', 'src/components/blocks', 'src/components/dialogs']
+const kitDirs = ['src/components/ui', 'src/components/project', 'src/components/blocks', 'src/components/extras', 'src/components/dialogs']
 const kitFiles = [...kitDirs.flatMap(walk), 'src/components/portal-container.tsx', 'src/lib/badge-colors.ts', 'src/hooks/use-mobile.ts']
-const allowed = [/^@\/components\/(ui|project|blocks|dialogs)\//, /^@\/components\/portal-container$/, /^@\/lib\/(utils|badge-colors)$/, /^@\/hooks\//]
+const allowed = [/^@\/components\/(ui|project|blocks|extras|dialogs)\//, /^@\/components\/portal-container$/, /^@\/lib\/(utils|badge-colors)$/, /^@\/hooks\//]
 
 test('the kit imports nothing from the docs site or a project', () => {
   const bad: string[] = []
@@ -45,9 +45,9 @@ test('the kit has no dark: classes (the kit has one look; dark mode is for the d
   expect(found).toEqual([])
 })
 
-test('blocks keep no fixed words: aria-labels, screen reader text and field labels are props', () => {
+test('blocks and extras keep no fixed words: aria-labels, screen reader text and field labels are props', () => {
   const problems: string[] = []
-  for (const f of walk('src/components/blocks')) {
+  for (const f of [...walk('src/components/blocks'), ...walk('src/components/extras')]) {
     const src = readFileSync(f, 'utf8')
     if (/aria-label="[A-Za-z]/.test(src)) problems.push(`${f}: a fixed aria-label`)
     if (/sr-only">[A-Za-z]/.test(src)) problems.push(`${f}: fixed screen reader text`)
