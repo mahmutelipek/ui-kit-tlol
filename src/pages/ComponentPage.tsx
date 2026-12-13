@@ -6,6 +6,7 @@ import { PROJECT_KITS, type Item } from '@/lib/registry'
 import { BLOCK_IDS } from '@/lib/registry-blocks'
 import { PAGE_IDS } from '@/lib/registry-pages'
 import { EXTRA_IDS } from '@/lib/registry-extras'
+import { MOBILE_IDS } from '@/lib/registry-mobile'
 import { registryNames } from '@/registry-names.generated'
 import { Rich, useT } from '@/lib/i18n'
 
@@ -29,16 +30,17 @@ export function ComponentPage({ item }: { item: Item }) {
   const isPage = PAGE_IDS.has(item.id)
   const isBlock = BLOCK_IDS.has(item.id) || isPage
   const isExtra = EXTRA_IDS.has(item.id)
-  const dir = isExtra ? 'extras' : isPage ? 'blocks/pages' : isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
+  const isMobile = MOBILE_IDS.has(item.id)
+  const dir = isMobile ? 'mobile' : isExtra ? 'extras' : isPage ? 'blocks/pages' : isBlock ? 'blocks' : item.id in PROJECT_KITS ? 'project' : 'ui'
   const rest = item.examples.slice(1)
   return (
     <>
-      <PageIntro crumbs={['Docs', isExtra ? 'More Components' : isPage ? 'Blocks' : isBlock ? 'Block Parts' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
+      <PageIntro crumbs={['Docs', isMobile ? 'Mobile' : isExtra ? 'More Components' : isPage ? 'Blocks' : isBlock ? 'Block Parts' : item.id in PROJECT_KITS ? 'Project Components' : 'Components', item.title]} title={item.title} description={item.description}>
         <div className="flex gap-2 pt-1">
           {item.platforms?.map((p) => <Badge key={p} variant="secondary">{t(`${p} kit`)}</Badge>)}
         </div>
       </PageIntro>
-      {item.page ? <PageBlockPreview page={item.page} /> : <ComponentPreview preview={main.preview} code={main.code} />}
+      {item.page ? <PageBlockPreview page={item.page} id={item.id} /> : <ComponentPreview preview={main.preview} code={main.code} frame={`${item.id}/0`} />}
 
       {inRegistry || item.file ? <><H2 id="installation">Installation</H2>
       <Tabs defaultValue="cli" className="mt-4 gap-0">
@@ -103,7 +105,7 @@ export function ComponentPage({ item }: { item: Item }) {
                 <p className="mt-12 border-b pb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">{t(e.group)}</p>
               )}
               <H3 id={`ex-${slug(e.title)}`}>{e.title}</H3>
-              <ComponentPreview preview={e.preview} code={e.code} align={e.align} />
+              <ComponentPreview preview={e.preview} code={e.code} align={e.align} frame={`${item.id}/${i + 1}`} />
             </div>
           ))}
         </>

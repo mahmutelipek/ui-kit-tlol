@@ -24,6 +24,10 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 `src/components/blocks/` holds ready-made sections built from the kit, for selling tickets or any other product: Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form and Order Card. The Checkout Flow page shows how they fit together. Every word they show, including the words only screen readers read, has a default in English and a prop to replace it (`labels`, `submitLabel`, `wasLabel` ...). They hold no data and no payment code: the Payment Form only collects values, so hand the card fields to your payment provider's hosted fields. Install one with `npx shadcn@latest add <url>/r/product-card.json`; it brings the components it needs. `tests/blocks.spec.ts` uses them like a person would.
 
+### Mobile
+
+`src/components/mobile/` holds parts for phone screens: Bottom Sheet, Action Sheet, Status Bar, Large Title Header, Search Bar, Segmented Control, Swipe Row and Pull to Refresh. Sheets are built on the Drawer, so they open inside a `PortalContainerContext` if you give one (the docs open them inside a phone box). A swipe also has a keyboard way: the left arrow on a Swipe Row opens its actions. Use the device tab on any docs page to see an example at 390 px.
+
 ### More components
 
 `src/components/extras/` holds components that shadcn/ui has no page for but most projects end up writing: Combobox, Multi Select, Date Picker and Date Range Picker, File Upload, Rating, Timeline, Split Button, Stat Card, Progress Circle, Password Input, Copy Button, and the chat parts Chat Message, Prompt Input and Thinking Indicator. Like the blocks, they hold no data, every word is a prop with an English default, and they are added with `npx shadcn@latest add <url>/r/combobox.json`. File Upload only collects files; sending them is up to you. `tests/extras.spec.ts` uses them like a person would.

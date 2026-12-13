@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Device tab: every example in the docs has a Desktop / Tablet / Mobile switch. Tablet and mobile show the example alone in an iframe of 768 or 390 px (`#/_frame/<id>/<index>`), so media queries answer to that width. Page blocks are in it too.
+- Mobile (`src/components/mobile`): Bottom Sheet, Action Sheet, Status Bar, Large Title Header, Search Bar, Segmented Control, Swipe Row, Pull to Refresh. They are marked as App kit and work with touch, mouse and keyboard.
+- The check that every docs string has a translation is gone. Strings without a row show in English.
+
 ## 0.5.0
 
 - More Components (`src/components/extras`): Combobox, Multi Select, Date Picker (and Date Range Picker), File Upload, Rating, Timeline, Split Button, Stat Card, Progress Circle, Password Input, Copy Button, Chat Message, Prompt Input, Thinking Indicator. They are built from the kit's own parts, are in the registry as `registry:component`, and every word they show is a prop.

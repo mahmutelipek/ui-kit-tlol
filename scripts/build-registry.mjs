@@ -32,7 +32,7 @@ const analyse = (src) => {
     const spec = m[1];
     if (spec.startsWith('.')) continue;
     if (ignored.has(spec)) continue;
-    if (spec.startsWith('@/components/ui/') || spec.startsWith('@/components/project/') || spec.startsWith('@/components/blocks/') || spec.startsWith('@/components/extras/')) { reg.add(spec.split('/').pop()); continue; }
+    if (spec.startsWith('@/components/ui/') || spec.startsWith('@/components/project/') || spec.startsWith('@/components/blocks/') || spec.startsWith('@/components/extras/') || spec.startsWith('@/components/mobile/')) { reg.add(spec.split('/').pop()); continue; }
     if (helpers[spec]) { reg.add(helpers[spec].name); continue; }
     if (spec.startsWith('@/')) throw new Error(`Unknown local import ${spec}`);
     deps.add(pkgOf(spec));
@@ -60,6 +60,7 @@ addDir('src/components/project', 'registry:component', 'components/project');
 addDir('src/components/blocks', 'registry:block', 'components/blocks');
 addDir('src/components/blocks/pages', 'registry:block', 'components/blocks/pages');
 addDir('src/components/extras', 'registry:component', 'components/extras');
+addDir('src/components/mobile', 'registry:component', 'components/mobile');
 
 for (const h of Object.values(helpers)) {
   const { dependencies, registryDependencies } = analyse(readFileSync(h.path, 'utf8'));

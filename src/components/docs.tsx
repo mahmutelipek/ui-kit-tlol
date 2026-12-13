@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Check, Copy, Monitor, Smartphone, Tablet } from 'lucide-react'
 import { useT } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { KitScope } from '@/components/kit-scope'
 import { cn } from '@/lib/utils'
 
@@ -28,18 +29,62 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
   )
 }
 
-export function ComponentPreview({ preview, code, align = 'center' }: { preview: ReactNode; code: string; align?: 'center' | 'start' }) {
+export type Device = 'desktop' | 'tablet' | 'mobile'
+const widths: Record<Exclude<Device, 'desktop'>, number> = { tablet: 768, mobile: 390 }
+
+/** Desktop shows the example in the page. Tablet and mobile show it alone in an iframe of that width, so media queries answer to it. */
+export function DeviceSwitch({ value, onChange }: { value: Device; onChange: (d: Device) => void }) {
   const t = useT()
   return (
+    <ToggleGroup type="single" variant="outline" size="sm" value={value} onValueChange={(v) => { if (v) onChange(v as Device) }} aria-label={t('Device')}>
+      <ToggleGroupItem value="desktop" aria-label={t('Desktop')}><Monitor /></ToggleGroupItem>
+      <ToggleGroupItem value="tablet" aria-label={t('Tablet')}><Tablet /></ToggleGroupItem>
+      <ToggleGroupItem value="mobile" aria-label={t('Mobile')}><Smartphone /></ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
+
+export function DeviceFrame({ device, frame, height }: { device: Exclude<Device, 'desktop'>; frame: string; height?: number }) {
+  const ref = useRef<HTMLIFrameElement>(null)
+  const [h, setH] = useState(height ?? 360)
+  useEffect(() => {
+    if (height) return
+    const el = ref.current
+    if (!el) return
+    let ro: ResizeObserver | undefined
+    const fit = () => {
+      const doc = el.contentDocument
+      if (!doc?.body) return
+      setH(Math.max(240, Math.min(900, doc.documentElement.scrollHeight)))
+    }
+    const onLoad = () => { fit(); const doc = el.contentDocument; if (doc?.body) { ro = new ResizeObserver(fit); ro.observe(doc.body) } }
+    el.addEventListener('load', onLoad)
+    if (el.contentDocument?.readyState === 'complete') onLoad()
+    return () => { el.removeEventListener('load', onLoad); ro?.disconnect() }
+  }, [height, frame, device])
+  return (
+    <div data-device-frame={device} className="flex w-full justify-center overflow-x-auto rounded-lg border bg-muted/40 p-4">
+      <iframe key={frame} ref={ref} title={`${device} preview`} src={`${window.location.pathname}#/_frame/${frame}`} style={{ width: widths[device], height: h }} className="max-w-full shrink-0 rounded-md border bg-background shadow-sm" />
+    </div>
+  )
+}
+
+export function ComponentPreview({ preview, code, align = 'center', frame }: { preview: ReactNode; code: string; align?: 'center' | 'start'; /** `<id>/<index>`: with it a device switch appears. */ frame?: string }) {
+  const t = useT()
+  const [device, setDevice] = useState<Device>('desktop')
+  return (
     <Tabs defaultValue="preview" className="relative mt-4 mb-6 gap-0">
-      <TabsList className="mb-2 justify-start">
-        <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
-        <TabsTrigger value="code">{t('Code')}</TabsTrigger>
-      </TabsList>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <TabsList className="justify-start">
+          <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
+          <TabsTrigger value="code">{t('Code')}</TabsTrigger>
+        </TabsList>
+        {frame && <DeviceSwitch value={device} onChange={setDevice} />}
+      </div>
       <TabsContent value="preview" className="m-0">
-        <KitScope className={cn('flex min-h-[260px] w-full flex-wrap gap-4 rounded-lg border p-6 sm:p-10', align === 'center' ? 'items-center justify-center' : 'items-start justify-start')}>
+        {device !== 'desktop' && frame ? <DeviceFrame device={device} frame={frame} /> : <KitScope className={cn('flex min-h-[260px] w-full flex-wrap gap-4 rounded-lg border p-6 sm:p-10', align === 'center' ? 'items-center justify-center' : 'items-start justify-start')}>
           {preview}
-        </KitScope>
+        </KitScope>}
       </TabsContent>
       <TabsContent value="code" className="m-0">
         <CodeBlock code={code} className="min-h-[260px]" />
@@ -49,26 +94,30 @@ export function ComponentPreview({ preview, code, align = 'center' }: { preview:
 }
 
 /** A page block in a frame of fixed height. The page scrolls inside it, and its own container width decides the layout. */
-export function PageBlockPreview({ page }: { page: { height: number; Demo: () => ReactNode; source: () => Promise<string> } }) {
+export function PageBlockPreview({ page, id }: { page: { height: number; Demo: () => ReactNode; source: () => Promise<string> }; id: string }) {
   const t = useT()
   const [tab, setTab] = useState('preview')
   const [code, setCode] = useState<string>()
+  const [device, setDevice] = useState<Device>('desktop')
   useEffect(() => {
     if (tab === 'code' && code === undefined) page.source().then(setCode, () => setCode(''))
   }, [tab, code, page])
   const Demo = page.Demo
   return (
     <Tabs value={tab} onValueChange={setTab} className="relative mt-4 mb-6 gap-0">
-      <TabsList className="mb-2 justify-start">
-        <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
-        <TabsTrigger value="code">{t('Code')}</TabsTrigger>
-      </TabsList>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <TabsList className="justify-start">
+          <TabsTrigger value="preview">{t('Preview')}</TabsTrigger>
+          <TabsTrigger value="code">{t('Code')}</TabsTrigger>
+        </TabsList>
+        <DeviceSwitch value={device} onChange={setDevice} />
+      </div>
       <TabsContent value="preview" className="m-0">
-        <div data-page-frame className="w-full overflow-hidden rounded-lg border" style={{ height: page.height }}>
+        {device !== 'desktop' ? <DeviceFrame device={device} frame={`${id}/page`} height={page.height} /> : <div data-page-frame className="w-full overflow-hidden rounded-lg border" style={{ height: page.height }}>
           <KitScope className="relative h-full w-full overflow-auto [transform:translateZ(0)]">
             <Demo />
           </KitScope>
-        </div>
+        </div>}
       </TabsContent>
       <TabsContent value="code" className="m-0">
         <CodeBlock code={code ?? ''} className="[&_pre]:max-h-[560px]" />

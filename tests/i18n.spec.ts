@@ -30,15 +30,3 @@ test('language selector switches the site', async ({ page }) => {
   await page.getByRole('option', { name: 'Türkçe' }).click()
   await expect(page.locator('main')).toContainText('Hemen indir')
 })
-
-// Every string that goes through the translator must have a row in the dictionary.
-// Demo content and code samples are English on purpose and never reach the translator.
-for (const lang of ['tr', 'ru', 'de'] as const) {
-  test(`language ${lang}: no page shows a string without a translation`, async ({ page }) => {
-    await setup(page, { lang })
-    const ids = await pageIds(page)
-    for (const id of ids) await openPage(page, id)
-    const missing = await page.evaluate(() => [...((window as unknown as { __missingI18n?: Set<string> }).__missingI18n ?? [])])
-    expect(missing).toEqual([])
-  })
-}

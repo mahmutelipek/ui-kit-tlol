@@ -32,6 +32,7 @@ import { projectItems } from '@/lib/registry-project'
 import { BLOCK_IDS, blockItems } from '@/lib/registry-blocks'
 import { PAGE_IDS, pageItems } from '@/lib/registry-pages'
 import { EXTRA_IDS, extraItems } from '@/lib/registry-extras'
+import { MOBILE_IDS, mobileItems } from '@/lib/registry-mobile'
 import { stateExamples } from '@/lib/registry-states'
 import { componentProps, type Prop } from '@/lib/registry-props'
 
@@ -1087,10 +1088,10 @@ function CheckoutAlertDemo() {
   )
 }
 
-export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems, ...pageItems, ...extraItems]
+export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems, ...pageItems, ...extraItems, ...mobileItems]
   .map((i) => (i.id === 'dialog' ? { ...i, examples: [...i.examples, ...dialogExamples()] } : i))
   .map((i) => (componentProps[i.id] ? { ...i, props: componentProps[i.id] } : i))
   .map((i) => (stateExamples[i.id] ? { ...i, examples: [...i.examples, ...stateExamples[i.id]] } : i))
-  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? (BLOCK_IDS.has(i.id) || PAGE_IDS.has(i.id) || EXTRA_IDS.has(i.id) ? [] : [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])]) as Platform[] }))
+  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? (MOBILE_IDS.has(i.id) ? ['App'] : BLOCK_IDS.has(i.id) || PAGE_IDS.has(i.id) || EXTRA_IDS.has(i.id) ? [] : [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])]) as Platform[] }))
   .sort((a, b) => a.title.localeCompare(b.title))
 export const byId: Record<string, Item> = Object.fromEntries(registry.map((i) => [i.id, i]))
