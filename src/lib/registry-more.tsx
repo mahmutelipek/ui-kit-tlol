@@ -1,9 +1,7 @@
-import { useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis } from 'recharts'
+import { Suspense, lazy, useState } from 'react'
 import { Calendar, Home, Inbox, Search, Settings, Ticket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Input } from '@/components/ui/input'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
@@ -17,32 +15,16 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGrou
 import { Checkbox } from '@/components/ui/checkbox'
 import type { Item } from '@/lib/registry'
 
-const visits = [
-  { month: 'Jan', adults: 186, kids: 80 },
-  { month: 'Feb', adults: 305, kids: 200 },
-  { month: 'Mar', adults: 237, kids: 120 },
-  { month: 'Apr', adults: 273, kids: 190 },
-  { month: 'May', adults: 409, kids: 230 },
-  { month: 'Jun', adults: 514, kids: 340 },
-]
-const visitsConfig = {
-  adults: { label: 'Adults', color: 'var(--chart-1)' },
-  kids: { label: 'Kids', color: 'var(--chart-2)' },
-} satisfies ChartConfig
-
-const mix = [
-  { name: 'online', value: 420, fill: 'var(--chart-1)' },
-  { name: 'gate', value: 210, fill: 'var(--chart-2)' },
-  { name: 'partner', value: 130, fill: 'var(--chart-3)' },
-  { name: 'group', value: 90, fill: 'var(--chart-4)' },
-]
-const mixConfig = {
-  value: { label: 'Tickets' },
-  online: { label: 'Online', color: 'var(--chart-1)' },
-  gate: { label: 'At the gate', color: 'var(--chart-2)' },
-  partner: { label: 'Partners', color: 'var(--chart-3)' },
-  group: { label: 'Groups', color: 'var(--chart-4)' },
-} satisfies ChartConfig
+// The chart demos pull in Recharts (about 490 kB). They load only when the Chart page is opened.
+const lazyDemo = (name: 'BarDemo' | 'LineDemo' | 'PieDemo') =>
+  lazy(() => import('@/lib/chart-demos').then((m) => ({ default: m[name] })))
+const LazyBar = lazyDemo('BarDemo')
+const LazyLine = lazyDemo('LineDemo')
+const LazyPie = lazyDemo('PieDemo')
+const chartFallback = <div className="h-[260px] w-full animate-pulse rounded-lg bg-muted" aria-hidden />
+const BarDemo = () => <Suspense fallback={chartFallback}><LazyBar /></Suspense>
+const LineDemo = () => <Suspense fallback={chartFallback}><LazyLine /></Suspense>
+const PieDemo = () => <Suspense fallback={chartFallback}><LazyPie /></Suspense>
 
 function SidebarFrame() {
   const items = [
@@ -317,16 +299,7 @@ const config = { adults: { label: "Adults", color: "var(--chart-1)" } } satisfie
         title: 'Bar',
         align: 'start',
         preview: (
-          <ChartContainer config={visitsConfig} className="aspect-auto h-[260px] w-full">
-            <BarChart data={visits}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="adults" fill="var(--color-adults)" radius={4} />
-              <Bar dataKey="kids" fill="var(--color-kids)" radius={4} />
-            </BarChart>
-          </ChartContainer>
+          <BarDemo />
         ),
         code: `<ChartContainer config={config} className="aspect-auto h-[260px] w-full">\n  <BarChart data={data}>\n    <CartesianGrid vertical={false} />\n    <XAxis dataKey="month" tickLine={false} axisLine={false} />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey="adults" fill="var(--color-adults)" radius={4} />\n    <Bar dataKey="kids" fill="var(--color-kids)" radius={4} />\n  </BarChart>\n</ChartContainer>`,
       },
@@ -334,30 +307,14 @@ const config = { adults: { label: "Adults", color: "var(--chart-1)" } } satisfie
         title: 'Line',
         align: 'start',
         preview: (
-          <ChartContainer config={visitsConfig} className="aspect-auto h-[260px] w-full">
-            <LineChart data={visits}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Line dataKey="adults" type="monotone" stroke="var(--color-adults)" strokeWidth={2} dot={false} />
-              <Line dataKey="kids" type="monotone" stroke="var(--color-kids)" strokeWidth={2} dot={false} />
-            </LineChart>
-          </ChartContainer>
+          <LineDemo />
         ),
         code: `<LineChart data={data}>\n  <Line dataKey="adults" type="monotone" stroke="var(--color-adults)" strokeWidth={2} dot={false} />\n</LineChart>`,
       },
       {
         title: 'Donut',
         preview: (
-          <ChartContainer config={mixConfig} className="mx-auto aspect-square h-[240px]">
-            <PieChart>
-              <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="name" />} />
-              <Pie data={mix} dataKey="value" nameKey="name" innerRadius={60} strokeWidth={4}>
-                {mix.map((m) => <Cell key={m.name} fill={m.fill} />)}
-              </Pie>
-              <ChartLegend content={<ChartLegendContent nameKey="name" />} />
-            </PieChart>
-          </ChartContainer>
+          <PieDemo />
         ),
         code: `<PieChart>\n  <Pie data={data} dataKey="value" nameKey="name" innerRadius={60} strokeWidth={4} />\n</PieChart>`,
       },

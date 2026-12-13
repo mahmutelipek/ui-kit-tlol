@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Blocks (`src/components/blocks`): Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form, Order Card. A Checkout Flow page shows them together. They are in the registry as `registry:block`.
+- Chart examples load only on the Chart page. The 490 kB chart library is no longer fetched on the first visit.
+- Brand fonts (Gotham, Neue Plak) are tracked in git. Keep the repository private.
+
 ## 0.2.0
 
 - Themes come from one list (`tokens/tokens.mjs`). A new project theme is one list line, and the picker, previews and tests follow.

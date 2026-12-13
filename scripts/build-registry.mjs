@@ -1,6 +1,6 @@
 // Writes registry.json (a shadcn registry) from the files in src. Then `shadcn build` turns it into public/r/<name>.json.
 //   REGISTRY_URL=https://ui.example.com npm run registry
-// Items: every file in src/components/ui and src/components/project, their shared helpers, and the kit styles.
+// Items: every file in src/components/ui, src/components/project and src/components/blocks, their shared helpers, and the kit styles.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = (process.env.REGISTRY_URL ?? 'http://localhost:4173').replace(/\/$/, '');
@@ -22,7 +22,7 @@ const analyse = (src) => {
     const spec = m[1];
     if (spec.startsWith('.')) continue;
     if (ignored.has(spec)) continue;
-    if (spec.startsWith('@/components/ui/') || spec.startsWith('@/components/project/')) { reg.add(spec.split('/').pop()); continue; }
+    if (spec.startsWith('@/components/ui/') || spec.startsWith('@/components/project/') || spec.startsWith('@/components/blocks/')) { reg.add(spec.split('/').pop()); continue; }
     if (helpers[spec]) { reg.add(helpers[spec].name); continue; }
     if (spec.startsWith('@/')) throw new Error(`Unknown local import ${spec}`);
     deps.add(pkgOf(spec));
@@ -47,6 +47,7 @@ const addDir = (dir, type, targetDir) => {
 };
 addDir('src/components/ui', 'registry:ui');
 addDir('src/components/project', 'registry:component', 'components/project');
+addDir('src/components/blocks', 'registry:block', 'components/blocks');
 
 for (const h of Object.values(helpers)) {
   const { dependencies, registryDependencies } = analyse(readFileSync(h.path, 'utf8'));

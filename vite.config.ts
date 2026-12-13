@@ -8,8 +8,8 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5173, open: true },
   build: {
-    // The docs site holds every page and example in one file (about 740 kB). Only the docs site loads it; projects that use the kit get single files from the registry.
-    chunkSizeWarningLimit: 800,
+    // The docs site holds every page, example and translation in one file (about 820 kB). Only the docs site loads it; projects that use the kit get single files from the registry.
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         // Big libraries get their own files, so they are cached apart from the app code and one change does not reload everything.

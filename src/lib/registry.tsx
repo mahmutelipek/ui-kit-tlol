@@ -29,6 +29,7 @@ import { toggleItems } from '@/lib/registry-toggle'
 import { moreItems } from '@/lib/registry-more'
 import { newItems } from '@/lib/registry-new'
 import { projectItems } from '@/lib/registry-project'
+import { BLOCK_IDS, blockItems } from '@/lib/registry-blocks'
 import { stateExamples } from '@/lib/registry-states'
 import { componentProps, type Prop } from '@/lib/registry-props'
 
@@ -1082,10 +1083,10 @@ function CheckoutAlertDemo() {
   )
 }
 
-export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems]
+export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems]
   .map((i) => (i.id === 'dialog' ? { ...i, examples: [...i.examples, ...dialogExamples()] } : i))
   .map((i) => (componentProps[i.id] ? { ...i, props: componentProps[i.id] } : i))
   .map((i) => (stateExamples[i.id] ? { ...i, examples: [...i.examples, ...stateExamples[i.id]] } : i))
-  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])] as Platform[] }))
+  .map((i) => ({ ...i, platforms: PROJECT_KITS[i.id] ?? (BLOCK_IDS.has(i.id) ? [] : [...(i.id === 'drawer' || NOT_IN_KITS.has(i.id) ? [] : ['Web']), ...(APP.has(i.id) ? ['App'] : [])]) as Platform[] }))
   .sort((a, b) => a.title.localeCompare(b.title))
 export const byId: Record<string, Item> = Object.fromEntries(registry.map((i) => [i.id, i]))

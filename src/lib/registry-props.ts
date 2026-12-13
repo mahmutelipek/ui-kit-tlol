@@ -318,3 +318,123 @@ Object.assign(componentProps, {
     { name: 'action', type: 'ReactNode', description: 'The main button.' },
   ],
 })
+
+// Blocks. Text props and labels exist so a project can translate every word the blocks show.
+const moneyProps: Prop[] = [
+  { name: 'currency', type: 'string', default: '"EUR"', description: 'ISO 4217 currency code.' },
+  { name: 'locale', type: 'string', description: 'Number format, such as "en-US". Defaults to the browser language.' },
+]
+const priceProp: Prop = { name: 'price', type: '{ amount: number; compareAt?: number; currency?: string }', description: 'The amount and an optional old price.' }
+Object.assign(componentProps, {
+  price: [
+    { name: 'amount', type: 'number', description: 'The price in the main unit, such as 27 for 27 euros.' },
+    { name: 'compareAt', type: 'number', description: 'The price before the discount. It is struck through and the badge shows the percentage.' },
+    ...moneyProps,
+    { name: 'showDiscount', type: 'boolean', default: 'true', description: 'Shows the discount badge when there is an old price.' },
+    { name: 'size', type: '"sm" | "default" | "lg"', default: '"default"', description: 'Text size.' },
+  ],
+  'section-header': [
+    { name: 'title', type: 'ReactNode', description: 'The title.' },
+    { name: 'description', type: 'ReactNode', description: 'Smaller text under the title.' },
+    { name: 'actionLabel / actionHref / onAction', type: 'string / string / () => void', description: 'The action on the right, as a link or a button.' },
+    { name: 'as', type: '"h2" | "h3" | "h4"', default: '"h2"', description: 'Heading level.' },
+  ],
+  'product-card': [
+    { name: 'title / description', type: 'ReactNode', description: 'The name of the product and a short text.' },
+    { name: 'image', type: '{ src: string; alt?: string }', description: 'The picture, on top or on the left when horizontal.' },
+    { name: 'badge / meta', type: 'ReactNode', description: 'A small label over the picture, and a line above the title.' },
+    priceProp,
+    { name: 'features', type: '{ label: string; included?: boolean }[]', description: 'What the product includes, with a check or a cross.' },
+    { name: 'actionLabel / onAction', type: 'string / () => void', default: '"Select"', description: 'The main button.' },
+    { name: 'actionDisabled / actionLoading', type: 'boolean', description: 'Disables the button or shows a spinner on it.' },
+    { name: 'children', type: 'ReactNode', description: 'Goes between the price and the button. Put a variant picker here.' },
+    { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Where the picture goes.' },
+  ],
+  'variant-picker': [
+    { name: 'options', type: '{ value: string; label: string; description?: string; price?: {...}; disabled?: boolean }[]', description: 'The variants to choose from.' },
+    { name: 'label', type: 'string', description: 'Visible and accessible name of the choice.' },
+    { name: 'appearance', type: '"cards" | "chips"', default: '"cards"', description: 'Cards show a description and price. Chips show a short label.' },
+    { name: 'value / onValueChange', type: 'string / (value: string) => void', description: 'The chosen variant, and the change handler.' },
+  ],
+  'cart-item': [
+    { name: 'title / description', type: 'ReactNode', description: 'The name of the item and a line under it, such as a date.' },
+    { name: 'image', type: '{ src: string; alt?: string }', description: 'A small picture on the left.' },
+    priceProp,
+    { name: 'quantity / onQuantityChange', type: 'number / (value: number) => void', description: 'With a change handler the quantity is a counter. Without it, a fixed label.' },
+    { name: 'onRemove / removeLabel', type: '() => void / string', default: '"Remove"', description: 'Shows the remove button, and its accessible name.' },
+  ],
+  'coupon-form': [
+    { name: 'value / onValueChange', type: 'string / (value: string) => void', description: 'The text in the field, and the change handler.' },
+    { name: 'onApply / onRemove', type: '(code: string) => void / () => void', description: 'Called with the trimmed code, and when the applied code is removed.' },
+    { name: 'applied', type: 'boolean', default: 'false', description: 'The code is in use: the field is read-only and the button removes it.' },
+    { name: 'error', type: 'string', description: 'Error text under the field. It marks the field invalid.' },
+    { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner on the apply button.' },
+    { name: 'label / placeholder / applyLabel / removeLabel', type: 'string', description: 'Replaces the words in the form, for translation.' },
+  ],
+  'order-summary': [
+    { name: 'lines', type: '{ id: string; label: ReactNode; detail?: ReactNode; amount: number }[]', description: 'What was ordered, with the amount of each.' },
+    { name: 'discounts', type: '{ id: string; label: ReactNode; amount: number }[]', description: 'Shown as one line that opens. Amounts are positive and are subtracted.' },
+    { name: 'title / discountsLabel / totalLabel', type: 'string', description: 'Replaces the words in the summary, for translation.' },
+    ...moneyProps,
+    { name: 'children', type: 'ReactNode', description: 'Goes between the lines and the total. Put a coupon form here.' },
+    { name: 'footer', type: 'ReactNode', description: 'Goes at the bottom. Put the pay button here.' },
+  ],
+  'checkout-bar': [
+    { name: 'amount / compareAt', type: 'number', description: 'What the person pays, and the price before the discount.' },
+    { name: 'label', type: 'string', default: '"Subtotal"', description: 'The small word above the amount.' },
+    { name: 'actionLabel / onAction', type: 'string / () => void', description: 'The button.' },
+    { name: 'form', type: 'string', description: 'The id of a form. The button submits it.' },
+    { name: 'disabled / loading', type: 'boolean', description: 'Disables the button or shows a spinner on it.' },
+  ],
+  'contact-form': [
+    { name: 'title / description', type: 'ReactNode', description: 'A heading and a line of help above the fields.' },
+    { name: 'errors', type: 'Partial<Record<"firstName" | "lastName" | "email" | "phone", string>>', description: 'Error text per field. A field with an error is marked invalid.' },
+    { name: 'defaultValues', type: 'Partial<Record<field, string>>', description: 'Starting values of the fields.' },
+    { name: 'labels', type: 'Partial<Record<field, string>>', description: 'Replaces the field labels, for translation.' },
+    { name: 'children', type: 'ReactNode', description: 'More fields below the standard ones.' },
+    { name: 'submitLabel', type: 'string', description: 'Shows a submit button. Leave it out when a checkout bar submits the form.' },
+  ],
+  'guest-form': [
+    { name: 'guests', type: '{ id: string; label: string; description?: string }[]', description: 'One card per visitor. The id is the prefix of the field names, such as "a1.firstName".' },
+    { name: 'errors', type: 'Record<string, string>', description: 'Error text keyed by guest id and field, such as "a1.firstName".' },
+    { name: 'genders', type: '{ value: string; label: string }[]', description: 'The choices of the gender field.' },
+    { name: 'labels', type: '{ firstName?, lastName?, birthDate?, gender? }', description: 'Replaces the field labels, for translation.' },
+  ],
+  'payment-form': [
+    { name: 'methods', type: '{ id: string; label: string; kind?: "card" | "redirect"; notice?: ReactNode }[]', description: 'The ways to pay. A redirect method shows its notice instead of the card fields.' },
+    { name: 'method / onMethodChange', type: 'string / (id: string) => void', description: 'The chosen method, and the change handler.' },
+    { name: 'consents', type: '{ id: string; label: ReactNode; required?: boolean }[]', description: 'Checkboxes under the fields, such as the rules.' },
+    { name: 'errors', type: 'Record<string, string>', description: 'Error text keyed by field or consent id.' },
+    { name: 'secureNote / labels', type: 'string / { name?, number?, expiry?, cvc? }', description: 'Replaces the words in the form, for translation.' },
+  ],
+  'order-confirmation': [
+    { name: 'title / description', type: 'ReactNode', description: 'The message under the check mark.' },
+    { name: 'reference / referenceLabel', type: 'string', default: '"Order number"', description: 'The order number in its own box, and the word above it.' },
+    { name: 'children', type: 'ReactNode', description: 'Buttons under the message.' },
+  ],
+  'login-form': [
+    { name: 'title / description', type: 'ReactNode', description: 'A heading and a line of help above the fields.' },
+    { name: 'error', type: 'string', description: 'One line for the whole form, such as a wrong password.' },
+    { name: 'errors', type: '{ email?: string; password?: string }', description: 'Error text per field. A field with an error is marked invalid.' },
+    { name: 'submitLabel / loading', type: 'string / boolean', description: 'The button text, and a spinner on it.' },
+    { name: 'forgotHref / forgotLabel', type: 'string', description: 'The link next to the password label.' },
+    { name: 'providers', type: 'ReactNode', description: 'Sign in with Google or Apple buttons, above the form.' },
+    { name: 'footer', type: 'ReactNode', description: 'A line under the card, such as a link to sign up.' },
+  ],
+  'signup-form': [
+    { name: 'title / description', type: 'ReactNode', description: 'A heading and a line of help above the fields.' },
+    { name: 'errors', type: 'Partial<Record<"firstName" | "lastName" | "email" | "password" | "terms", string>>', description: 'Error text per field. A field with an error is marked invalid.' },
+    { name: 'termsLabel', type: 'ReactNode', description: 'The text of the terms checkbox. Put the links in it.' },
+    { name: 'passwordHint', type: 'string', default: '"At least 8 characters"', description: 'The hint under the password field.' },
+    { name: 'submitLabel / loading', type: 'string / boolean', description: 'The button text, and a spinner on it.' },
+    { name: 'providers / footer', type: 'ReactNode', description: 'Social buttons above the form, and a line under the card.' },
+  ],
+  'order-card': [
+    { name: 'reference / date', type: 'string', description: 'The order number and the date.' },
+    { name: 'summary', type: 'ReactNode', description: 'A short line about what was ordered.' },
+    { name: 'status', type: '{ label: string; color?: BadgeColor }', description: 'The state of the order, shown as a badge.' },
+    { name: 'total', type: 'number', description: 'The amount of the order.' },
+    ...moneyProps,
+    { name: 'actionLabel / onAction', type: 'string / () => void', default: '"Details"', description: 'The button that opens the order. It is hidden without a handler.' },
+  ],
+} as Record<string, Prop[]>)

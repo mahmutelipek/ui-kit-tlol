@@ -1,4 +1,5 @@
 import { registry, PROJECT_KITS } from '@/lib/registry'
+import { BLOCK_IDS } from '@/lib/registry-blocks'
 import { families } from '@/projects/legends/cards-data'
 
 export type NavItem = { id: string; label: string }
@@ -31,8 +32,12 @@ export const nav: NavGroup[] = [
     items: registry.filter((r) => r.id in PROJECT_KITS).map((r) => ({ id: r.id, label: r.title })),
   },
   {
+    title: 'Blocks',
+    items: registry.filter((r) => BLOCK_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
+  },
+  {
     title: 'Components',
-    items: registry.filter((r) => !(r.id in PROJECT_KITS)).map((r) => ({ id: r.id, label: r.title })),
+    items: registry.filter((r) => !(r.id in PROJECT_KITS) && !BLOCK_IDS.has(r.id)).map((r) => ({ id: r.id, label: r.title })),
   },
 ]
 

@@ -10,9 +10,9 @@ const walk = (dir: string): string[] =>
   })
 const imports = (file: string) => !/\.tsx?$/.test(file) ? [] : [...readFileSync(file, 'utf8').matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)].map((m) => m[1])
 
-const kitDirs = ['src/components/ui', 'src/components/project', 'src/components/dialogs']
+const kitDirs = ['src/components/ui', 'src/components/project', 'src/components/blocks', 'src/components/dialogs']
 const kitFiles = [...kitDirs.flatMap(walk), 'src/components/portal-container.tsx', 'src/lib/badge-colors.ts', 'src/hooks/use-mobile.ts']
-const allowed = [/^@\/components\/(ui|project|dialogs)\//, /^@\/components\/portal-container$/, /^@\/lib\/(utils|badge-colors)$/, /^@\/hooks\//]
+const allowed = [/^@\/components\/(ui|project|blocks|dialogs)\//, /^@\/components\/portal-container$/, /^@\/lib\/(utils|badge-colors)$/, /^@\/hooks\//]
 
 test('the kit imports nothing from the docs site or a project', () => {
   const bad: string[] = []

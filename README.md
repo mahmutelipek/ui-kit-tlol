@@ -12,13 +12,17 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 | Where | What |
 |---|---|
-| `src/components/ui`, `src/components/project`, `src/components/dialogs` | The kit. Knows no project and no theme by name. |
+| `src/components/ui`, `src/components/project`, `src/components/blocks`, `src/components/dialogs` | The kit. Knows no project and no theme by name. |
 | `tokens/`, `src/styles/kit.css`, `touch.css`, `theme-fixes.css` | Design values and the styles that read them. |
 | `src/projects/legends/` | Everything of one project: logo, cards, store badges, dialog examples with real copy. |
 | `src/project.ts` | Which project the docs site shows. |
 | `src/lib`, `src/pages`, `src/App.tsx` | The docs site. |
 
 `tests/boundaries.spec.ts` keeps this true: the kit may not import the docs site or a project.
+
+### Blocks
+
+`src/components/blocks/` holds ready-made sections built from the kit, for selling tickets or any other product: Price, Section Header, Product Card, Variant Picker, Cart Item, Coupon Form, Order Summary, Checkout Bar, Contact Form, Guest Form, Payment Form, Order Confirmation, Login Form, Signup Form and Order Card. The Checkout Flow page shows how they fit together. They have no text of their own that a project cannot replace (every label is a prop), no data and no payment code: the Payment Form only collects values, so hand the card fields to your payment provider's hosted fields. Install one with `npx shadcn@latest add <url>/r/product-card.json`; it brings the components it needs. `tests/blocks.spec.ts` uses them like a person would.
 
 ## Add a project theme
 
@@ -62,6 +66,8 @@ npm run test:pages                # only the "every page opens cleanly" run
 What is covered: every docs page in both themes at 1440 / 820 / 390 px (no console errors, no horizontal overflow), the four site languages,
 focus rings (no default browser outline), core behaviour (theme and mode, search, dialog, sheet, select, tabs, switch, menus) and an
 axe WCAG 2 A/AA scan of every component preview in both themes, page titles / 404 / previous-next links, a check that no page shows an untranslated string in TR, RU or DE, and a States parity check: real hover, pressed and keyboard focus must look the same as the cells on the States page.
+
+`tests/blocks.spec.ts` covers the blocks (coupon states, variant keys, the order total, guest field names, payment methods, the checkout flow).
 
 `tests/project.spec.ts` covers the project components (Counter, Stepper, Navigation Bar, Footer, Bottom Nav, Selection Bar). They live in `src/components/project/` and are listed under Project Components in the docs. The Figma coverage page lists where code and Figma differ.
 
