@@ -11,3 +11,4 @@ playwright-report
 # generated
 registry.json
 public/r
+tsconfig.tsbuildinfo
