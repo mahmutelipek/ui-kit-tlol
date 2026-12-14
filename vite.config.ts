@@ -9,7 +9,7 @@ export default defineConfig({
   server: { port: 5173, open: true },
   build: {
     // The docs site holds every page, example and translation in one file (about 820 kB). Only the docs site loads it; projects that use the kit get single files from the registry.
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         // Big libraries get their own files, so they are cached apart from the app code and one change does not reload everything.

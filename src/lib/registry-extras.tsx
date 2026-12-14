@@ -17,9 +17,10 @@ import { SplitButton } from '@/components/extras/split-button'
 import { StatCard } from '@/components/extras/stat-card'
 import { ThinkingIndicator } from '@/components/extras/thinking-indicator'
 import { Timeline } from '@/components/extras/timeline'
+import { EXTRA_MORE_IDS, extraMoreItems } from '@/lib/registry-extras-more'
 import type { Item } from '@/lib/registry'
 
-export const EXTRA_IDS = new Set(['combobox', 'multi-select', 'date-picker', 'file-upload', 'rating', 'timeline', 'split-button', 'stat-card', 'progress-circle', 'password-input', 'copy-button', 'chat-message', 'prompt-input', 'thinking-indicator'])
+export const EXTRA_IDS = new Set(['combobox', 'multi-select', 'date-picker', 'file-upload', 'rating', 'timeline', 'split-button', 'stat-card', 'progress-circle', 'password-input', 'copy-button', 'chat-message', 'prompt-input', 'thinking-indicator', ...EXTRA_MORE_IDS])
 
 const countries = [{ value: 'tr', label: 'Türkiye' }, { value: 'de', label: 'Germany' }, { value: 'fr', label: 'France' }, { value: 'nl', label: 'Netherlands' }, { value: 'es', label: 'Spain', disabled: true }, { value: 'se', label: 'Sweden' }]
 
@@ -177,4 +178,5 @@ export const extraItems: Item[] = [
 <ThinkingIndicator label="Thinking" showLabel />`,
     examples: [{ title: 'Default', preview: <div className="flex flex-col gap-4"><ThinkingIndicator /><ThinkingIndicator showLabel label="Thinking" /></div>, code: `<ThinkingIndicator />\n<ThinkingIndicator showLabel label="Thinking" />` }],
   },
+  ...extraMoreItems,
 ]

@@ -14,7 +14,7 @@ const page = (id: string, title: string, description: string, height: number, co
   page: { height, Demo: demo(demoName), source: sources[`/src/components/blocks/pages/${id}.tsx`] },
 })
 
-export const PAGE_IDS = new Set(['login-page', 'signup-page', 'login-split', 'signup-split', 'otp-verify', 'forgot-password', 'app-shell', 'dashboard', 'product-list', 'product-detail', 'cart-page', 'checkout-page', 'order-success-page', 'orders-page', 'account-settings', 'pricing-plans'])
+export const PAGE_IDS = new Set(['login-page', 'signup-page', 'login-split', 'signup-split', 'otp-verify', 'forgot-password', 'app-shell', 'dashboard', 'product-list', 'product-detail', 'cart-page', 'checkout-page', 'order-success-page', 'orders-page', 'account-settings', 'pricing-plans', 'billing-page', 'team-members', 'notification-settings', 'integrations-page'])
 
 export const pageItems: Item[] = [
   page("login-page", "Login Page", "A sign in page: your logo and one card, centered on a muted background.", 560, "LoginPage", "<LoginPage logo={<Logo />} legal={<Terms />} form={{ onSubmit, error, providers }} />", "LoginPageDemo"),
@@ -33,4 +33,8 @@ export const pageItems: Item[] = [
   page("orders-page", "Orders Page", "The list of a person's orders, with tabs to filter them and an empty state.", 560, "OrdersPage", "<OrdersPage orders={orders} groups={groups} onOpen={(id) => open(id)} />", "OrdersPageDemo"),
   page("account-settings", "Account Settings", "Profile fields with a save button, switches for notifications and a danger area.", 760, "AccountSettings", "<AccountSettings values={user} onSave={save} preferences={prefs} onPreferenceChange={setPref} danger={danger} />", "AccountSettingsDemo"),
   page("pricing-plans", "Pricing Plans", "Plans side by side with a switch for the billing period. The plans stack on narrow widths.", 520, "PricingPlans", "<PricingPlans periods={periods} plans={plans} onSelect={(plan, period) => choose(plan, period)} />", "PricingPlansDemo"),
+  page("billing-page", "Billing Page", "The plan, the usage meters, the card on file and a table of invoices.", 800, "BillingPage", "<BillingPage plan={plan} usage={usage} paymentMethod={card} invoices={invoices} onChangePlan={change} />", "BillingPageDemo"),
+  page("team-members", "Team Members", "The people of a team with a search field, a role for each person and a remove button.", 560, "TeamMembers", "<TeamMembers members={members} roles={roles} onRoleChange={setRole} onRemove={remove} onInvite={invite} />", "TeamMembersDemo"),
+  page("notification-settings", "Notification Settings", "A grid of switches: a row for each topic and a column for each channel.", 460, "NotificationSettings", "<NotificationSettings channels={channels} topics={topics} enabled={enabled} onChange={set} />", "NotificationSettingsDemo"),
+  page("integrations-page", "Integrations Page", "The services that can be connected, with a search field, category tags and a card for each.", 620, "IntegrationsPage", "<IntegrationsPage integrations={items} categories={categories} onConnect={connect} onDisconnect={disconnect} />", "IntegrationsPageDemo"),
 ]

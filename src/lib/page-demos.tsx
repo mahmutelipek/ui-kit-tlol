@@ -1,8 +1,12 @@
 // The demos of the page blocks. This file is loaded only when a page block is opened, so recharts and the page blocks stay out of the first load.
 import { useState } from 'react'
-import { BellIcon, CreditCardIcon, HomeIcon, LayoutDashboardIcon, PackageIcon, SettingsIcon, SparklesIcon, UsersIcon } from 'lucide-react'
+import { BellIcon, ChromeIcon, GithubIcon, SlackIcon, FigmaIcon, CreditCardIcon, HomeIcon, LayoutDashboardIcon, PackageIcon, SettingsIcon, SparklesIcon, UsersIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
+import { BillingPage } from '@/components/blocks/pages/billing-page'
+import { IntegrationsPage } from '@/components/blocks/pages/integrations-page'
+import { NotificationSettings } from '@/components/blocks/pages/notification-settings'
+import { TeamMembers } from '@/components/blocks/pages/team-members'
 import { AccountSettings } from '@/components/blocks/pages/account-settings'
 import { AppShell } from '@/components/blocks/pages/app-shell'
 import { CartPage, type CartLine } from '@/components/blocks/pages/cart-page'
@@ -212,3 +216,56 @@ export const PricingPlansDemo = () => (
     ]}
   />
 )
+
+export const BillingPageDemo = () => (
+  <BillingPage
+    plan={{ name: 'Team', price: '$49', period: 'month', renews: 'Renews on 1 January 2027' }} onChangePlan={() => {}} onCancel={() => {}}
+    usage={[{ label: 'Seats', value: 8, max: 10, valueText: '8 of 10' }, { label: 'Storage', value: 3.2, max: 10, valueText: '3.2 GB of 10 GB' }]}
+    paymentMethod={{ summary: 'Visa ending 4242', expires: '08/2028' }} onUpdatePayment={() => {}}
+    invoices={[{ id: '1', date: '1 Dec 2026', amount: '$49.00', status: 'Paid', statusColor: 'green', onDownload: () => {} }, { id: '2', date: '1 Nov 2026', amount: '$49.00', status: 'Paid', statusColor: 'green', onDownload: () => {} }, { id: '3', date: '1 Oct 2026', amount: '$49.00', status: 'Refunded', statusColor: 'neutral', onDownload: () => {} }]}
+  />
+)
+
+export const TeamMembersDemo = () => {
+  const [members, setMembers] = useState([
+    { id: 'a', name: 'Ada Lovelace', email: 'ada@example.com', role: 'owner' },
+    { id: 'g', name: 'Grace Hopper', email: 'grace@example.com', role: 'admin' },
+    { id: 'k', name: 'Katherine Johnson', email: 'katherine@example.com', role: 'member' },
+    { id: 'm', name: 'Margaret Hamilton', email: 'margaret@example.com', role: 'member', status: 'Invited' },
+  ])
+  return (
+    <TeamMembers
+      description="People who can open this workspace." members={members} onInvite={() => {}}
+      roles={[{ value: 'owner', label: 'Owner' }, { value: 'admin', label: 'Admin' }, { value: 'member', label: 'Member' }]}
+      onRoleChange={(id, role) => setMembers(members.map((m) => (m.id === id ? { ...m, role } : m)))}
+      onRemove={(id) => setMembers(members.filter((m) => m.id !== id))}
+    />
+  )
+}
+
+export const NotificationSettingsDemo = () => {
+  const [on, setOn] = useState(['orders:email', 'orders:push', 'news:email'])
+  return (
+    <NotificationSettings
+      description="Choose how we reach you." channels={[{ id: 'email', label: 'Email' }, { id: 'push', label: 'Push' }, { id: 'sms', label: 'Text' }]}
+      topics={[{ id: 'orders', label: 'Orders', description: 'Tickets and receipts.' }, { id: 'news', label: 'News', description: 'Offers, once a month.' }, { id: 'security', label: 'Security', description: 'Sign ins from a new device.' }]}
+      enabled={on} onChange={(t, c, v) => setOn(v ? [...on, `${t}:${c}`] : on.filter((k) => k !== `${t}:${c}`))}
+    />
+  )
+}
+
+export const IntegrationsPageDemo = () => {
+  const [connected, setConnected] = useState(['github'])
+  return (
+    <IntegrationsPage
+      categories={[{ value: 'dev', label: 'Developer' }, { value: 'chat', label: 'Chat' }, { value: 'design', label: 'Design' }]}
+      integrations={[
+        { id: 'github', name: 'GitHub', description: 'Link commits and pull requests to your work.', icon: <GithubIcon />, category: 'dev', connected: connected.includes('github') },
+        { id: 'slack', name: 'Slack', description: 'Send updates to a channel.', icon: <SlackIcon />, category: 'chat', connected: connected.includes('slack') },
+        { id: 'figma', name: 'Figma', description: 'Show designs next to the tasks.', icon: <FigmaIcon />, category: 'design', connected: connected.includes('figma') },
+        { id: 'chrome', name: 'Browser extension', description: 'Save pages from the web.', icon: <ChromeIcon />, category: 'dev', connected: connected.includes('chrome') },
+      ]}
+      onConnect={(id) => setConnected([...connected, id])} onDisconnect={(id) => setConnected(connected.filter((c) => c !== id))}
+    />
+  )
+}

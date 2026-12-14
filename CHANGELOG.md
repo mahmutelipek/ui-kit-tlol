@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Added after a look at BoardUI's component list. More components (`src/components/extras`): Announcement, Chip, Close Button, Color Picker, Command Palette, Sortable Table, Link Button, Meter, Notification, Number Field, Social Button, Tag Group, Time Field, Tree View.
+- Page blocks: Billing Page, Team Members, Notification Settings, Integrations Page.
+- The main docs chunk limit is now 1000 kB (it was 900).
+
 ## 0.6.0
 
 - Device tab: every example in the docs has a Desktop / Tablet / Mobile switch. Tablet and mobile show the example alone in an iframe of 768 or 390 px (`#/_frame/<id>/<index>`), so media queries answer to that width. Page blocks are in it too.
