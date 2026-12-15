@@ -6,7 +6,7 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 - `tokens/tokens.mjs` mirrors the Figma variables; `npm run tokens` generates `src/styles/tokens.css` and `src/themes.generated.ts`.
 - `src/styles/kit.css` is the kit's styles in one file. It points `--primary`, `--background`, `--radius` ... at the Theme tokens. `src/styles/index.css` is the docs site on top of it.
-- `data-theme="<id>"` switches theme. The themes are one list at the bottom of `tokens/tokens.mjs`. `data-mode="light" | "dark"` switches the docs site only (`src/styles/dark.css`). The kits have one look and no dark mode, and previews always use `KitScope`.
+- `data-theme="<id>"` switches theme. The themes are one list at the bottom of `tokens/tokens.mjs`. The kits and the docs site have one look and no dark mode, and previews always use `KitScope`.
 
 ## Layout
 

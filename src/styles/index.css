@@ -2,7 +2,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./kit.css";
-@import "./dark.css";
 
 @theme inline {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;

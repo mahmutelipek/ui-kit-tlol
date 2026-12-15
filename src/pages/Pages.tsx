@@ -171,7 +171,7 @@ export function Theming() {
         </Table>
       </div>
       <H2 id="dark">Dark mode</H2>
-      <P><Rich s="The kits have one look only, no dark mode, and the documentation site is light too. <c>src/styles/dark.css</c> is still in the repo as a starting point if you want a dark docs shell again, but nothing sets <c>data-mode=dark</c> now." /></P>
+      <P><Rich s="The kits have one look only, no dark mode, and the documentation site is light too." /></P>
     </>
   )
 }

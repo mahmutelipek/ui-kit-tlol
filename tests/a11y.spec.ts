@@ -6,6 +6,7 @@ import { openPage, pageIds, setup, type Theme, themes } from './helpers'
 // Only the component previews are scanned: that is the part this kit ships. The docs shell is not.
 for (const theme of themes) {
   test(`axe: component previews, ${theme}`, async ({ page }) => {
+    test.setTimeout(300_000) // one run walks every page, and there are many
     await setup(page, { theme })
     const ids = await pageIds(page)
     const found: string[] = []

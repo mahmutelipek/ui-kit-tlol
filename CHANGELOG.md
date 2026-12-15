@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- The docs site is light only. The mode toggle and `dark.css` are gone.
+
 ## 0.7.0
 
 - Added after a look at BoardUI's component list. More components (`src/components/extras`): Announcement, Chip, Close Button, Color Picker, Command Palette, Sortable Table, Link Button, Meter, Notification, Number Field, Social Button, Tag Group, Time Field, Tree View.
