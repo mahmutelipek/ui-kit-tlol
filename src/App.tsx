@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Globe, Menu, Moon, Search, Sun } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Globe, Menu, Search } from 'lucide-react'
 import { project } from '@/project'
 import { Button } from '@/components/ui/button'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
@@ -84,7 +84,9 @@ function SidebarNav({ id, onNavigate }: { id: string; onNavigate?: () => void })
 export function App() {
   const { route, go } = useRoute()
   const [theme, setTheme] = useStored<Theme>('legends-theme', 'theme', defaultTheme)
-  const [mode, setMode] = useStored<Mode>('legends-mode', 'mode', 'dark')
+  // The docs site is light only. A dark value left in storage by an older version is ignored.
+  const mode: Mode = 'light'
+  useEffect(() => { document.documentElement.dataset.mode = 'light' }, [])
   const [lang, setLang] = useStored<Lang>('legends-lang', 'lang', 'en')
   const t = (s: string) => translate(lang, s)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -179,9 +181,6 @@ export function App() {
                   {LANGS.map((l) => <SelectItem key={l.id} value={l.id}>{l.label}</SelectItem>)}
                 </SelectContent>
               </Select>
-              <Button variant="ghost" size="icon" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')} aria-label={t('Toggle mode')}>
-                {mode === 'dark' ? <Sun /> : <Moon />}
-              </Button>
             </div>
           </header>
 

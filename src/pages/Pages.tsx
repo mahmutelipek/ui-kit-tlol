@@ -134,7 +134,7 @@ export function Theming() {
       <P><Rich s="The Figma <c>Theme</c> collection has two modes, <c>Legends</c> and <c>Nickelodeon</c>. In code each mode is a <c>data-theme</c> value. The standard shadcn variables (<c>--primary</c>, <c>--radius</c>, ...) are aliases of those tokens, so components never contain a brand value." /></P>
       <CodeBlock
         className="mt-4"
-        code={`<html data-theme="legends" data-mode="dark">
+        code={`<html data-theme="legends" data-mode="light">
 
 :root, [data-theme] {
   --background: var(--surface-page);
@@ -171,7 +171,7 @@ export function Theming() {
         </Table>
       </div>
       <H2 id="dark">Dark mode</H2>
-      <P><Rich s="The kits have one look only, no dark mode. Dark exists for this documentation site alone: it overrides the semantic Theme tokens in <c>src/styles/dark.css</c>, and every preview and component stays in the kit look." /></P>
+      <P><Rich s="The kits have one look only, no dark mode, and the documentation site is light too. <c>src/styles/dark.css</c> is still in the repo as a starting point if you want a dark docs shell again, but nothing sets <c>data-mode=dark</c> now." /></P>
     </>
   )
 }

@@ -6,5 +6,5 @@ export type { Theme }
 export type Mode = 'light' | 'dark'
 
 export type Lang = 'en' | 'tr' | 'ru' | 'de'
-export const Settings = createContext<{ theme: Theme; mode: Mode; lang: Lang }>({ theme: defaultTheme, mode: 'dark', lang: 'en' })
+export const Settings = createContext<{ theme: Theme; mode: Mode; lang: Lang }>({ theme: defaultTheme, mode: 'light', lang: 'en' })
 export const useSettings = () => useContext(Settings)

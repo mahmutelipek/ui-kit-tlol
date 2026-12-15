@@ -6,15 +6,15 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
 })
 
-test('theme and mode switches re-skin the primary color', async ({ page }) => {
+test('theme switch re-skins the primary color and the site stays light', async ({ page }) => {
   await openPage(page, 'button')
   const bg = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-preview] button') as Element).backgroundColor)
   const legends = await bg()
   await page.getByRole('combobox', { name: 'Theme' }).click()
   await page.getByRole('option', { name: 'Nickelodeon' }).click()
   await expect.poll(bg).not.toBe(legends)
-  await page.getByRole('button', { name: 'Toggle mode' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+  await expect(page.getByRole('button', { name: 'Toggle mode' })).toHaveCount(0)
   // components stay light
   await expect.poll(bg).not.toBe('rgba(0, 0, 0, 0)')
 })
