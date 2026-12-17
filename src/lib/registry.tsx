@@ -30,6 +30,7 @@ import { moreItems } from '@/lib/registry-more'
 import { newItems } from '@/lib/registry-new'
 import { projectItems } from '@/lib/registry-project'
 import { BLOCK_IDS, blockItems } from '@/lib/registry-blocks'
+import { cardItems } from '@/lib/registry-cards'
 import { PAGE_IDS, pageItems } from '@/lib/registry-pages'
 import { EXTRA_IDS, extraItems } from '@/lib/registry-extras'
 import { MOBILE_IDS, mobileItems } from '@/lib/registry-mobile'
@@ -1088,7 +1089,7 @@ function CheckoutAlertDemo() {
   )
 }
 
-export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems, ...pageItems, ...extraItems, ...mobileItems]
+export const registry: Item[] = [...items.filter((i) => i.id !== 'table'), ...extra, ...toggleItems, ...moreItems, ...newItems, ...projectItems, ...blockItems, ...cardItems, ...pageItems, ...extraItems, ...mobileItems]
   .map((i) => (i.id === 'dialog' ? { ...i, examples: [...i.examples, ...dialogExamples()] } : i))
   .map((i) => (componentProps[i.id] ? { ...i, props: componentProps[i.id] } : i))
   .map((i) => (stateExamples[i.id] ? { ...i, examples: [...i.examples, ...stateExamples[i.id]] } : i))

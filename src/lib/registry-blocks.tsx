@@ -114,7 +114,7 @@ function CheckoutFlowDemo() {
   )
 }
 
-export const BLOCK_IDS = new Set(['price', 'section-header', 'product-card', 'variant-picker', 'cart-item', 'coupon-form', 'order-summary', 'checkout-bar', 'contact-form', 'guest-form', 'payment-form', 'order-confirmation', 'login-form', 'signup-form', 'order-card', 'checkout-flow'])
+export const BLOCK_IDS = new Set(['price', 'section-header', 'product-card', 'variant-picker', 'cart-item', 'coupon-form', 'order-summary', 'checkout-bar', 'contact-form', 'guest-form', 'payment-form', 'order-confirmation', 'login-form', 'signup-form', 'order-card', 'checkout-flow', 'content-card', 'info-card'])
 
 export const blockItems: Item[] = [
   {

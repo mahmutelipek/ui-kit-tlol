@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- Cards are one family now: Content Card (stacked, side and overlay layouts) and Info Card, next to Product Card. The sprint's ten or more named cards map onto these. The README has a table of what the screens use.
+- Badge has no Ghost and Link variants: no screen and no example used them.
+
 ## 0.7.1
 
 - The docs site is light only. The mode toggle and `dark.css` are gone.

@@ -36,6 +36,29 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 `src/components/blocks/pages/` holds whole pages made of the parts above: Login Page, Signup Page, Login Split, Signup Split, OTP Verify, Forgot Password, App Shell, Dashboard, Product List, Product Detail, Cart Page, Checkout Page, Order Success Page, Orders Page, Account Settings, Pricing Plans, Billing Page, Team Members, Notification Settings and Integrations Page. The auth pages, the splits and the App Shell fill the height of their parent, so put them in a box with a height (or in a full screen route). The other pages are as tall as their content. Its layout follows the width of its own box (container queries), not the window, so it also works inside a panel. It holds no data: lists, prices and handlers come in as props. `npx shadcn@latest add <url>/r/dashboard.json` brings the page and every part it uses. `tests/blocks-pages.spec.ts` uses them like a person would.
 
+## What the screens use
+
+The kit is cut to what the design sprint screens use, not to what shadcn can do. These numbers come from a read-only scan of seven sprint pages (Home, Buy now, Theme Park, Buy Ticket, Profile, My Tickets, Guest Information).
+
+| Part | In the screens | In the kit |
+| --- | --- | --- |
+| Button | Default, Outline, Ghost, Link. Sizes default, sm, lg, icon-sm, icon-lg (xs inside input groups) | all of shadcn's, kept |
+| Badge | Default, Outline, Secondary, Destructive, and the color pool | Ghost and Link are gone |
+| Alert | Default, Informative, Success, Destructive, Gradient | same |
+| Cards | about ten named cards (ticket, listing, land carousel, attraction list, campaign, hotel mega, highlight, privileges, ...) | **Content Card** (stacked, side, overlay), **Product Card** (ticket and product) and **Info Card** (tips, privileges) |
+
+The Cards pages in the docs list 22 canonical cards from the Figma kits. In code three components cover them, and no card changes its look:
+
+| Component | Layouts | Covers (canonical cards) |
+| --- | --- | --- |
+| Content Card | stacked, side, overlay | Base, Main, Highlight, ImageOverlay (default and mega), Category, Campaign, Event, Attraction, Venue, Feature, Product list and wide |
+| Product Card | vertical, horizontal | Product, Store, Ticket, Ticket Button |
+| Info Card | one | Information, Price Info, Session, Chip, Summary |
+
+Counter and Stepper stay their own parts, since they are controls and not cards.
+
+Rule: a new section gets a layout of an existing card. A new card is added only when no layout fits.
+
 ## Add a project theme
 
 1. In `tokens/tokens.mjs` write only the values that differ from the base theme (like `themeNickelodeon`).
