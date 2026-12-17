@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 export const group = 'Sizes and placement'
 export const title = 'Sizes'
 
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl', 'full'] as const
+const sizes = ['xs', 'sm', 'md', 'lg'] as const
 
 export default function Sizes() {
   const [size, setSize] = useState<(typeof sizes)[number] | null>(null)
@@ -18,7 +18,7 @@ export default function Sizes() {
         <DialogContent size={size ?? 'md'}>
           <DialogHeader>
             <DialogTitle>Size: {size}</DialogTitle>
-            <DialogDescription>xs 320, sm 384, md token width, lg 672, xl 896, full fills the screen.</DialogDescription>
+            <DialogDescription>xs 320, sm 384, md token width, lg 672.</DialogDescription>
           </DialogHeader>
           <DialogFooter><Button onClick={() => setSize(null)}>Close</Button></DialogFooter>
         </DialogContent>

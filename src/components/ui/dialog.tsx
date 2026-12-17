@@ -58,8 +58,6 @@ const dialogContentVariants = cva(
         sm: "w-full max-w-[calc(100%-2rem)] sm:max-w-sm",
         md: "w-full max-w-[calc(100%-2rem)] sm:max-w-(--dialog-max-width)",
         lg: "w-full max-w-[calc(100%-2rem)] sm:max-w-2xl",
-        xl: "w-full max-w-[calc(100%-2rem)] sm:max-w-4xl",
-        full: "inset-4 h-[calc(100dvh-2rem)] w-auto max-w-none",
       },
       placement: {
         center: "left-[50%] max-h-[calc(100dvh-2rem)] rounded-(--dialog-radius) data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -67,9 +65,8 @@ const dialogContentVariants = cva(
       },
     },
     compoundVariants: [
-      { size: ["xs", "sm", "md", "lg", "xl"], placement: "center", class: "top-[50%] translate-x-[-50%] translate-y-[-50%]" },
-      { size: ["xs", "sm", "md", "lg", "xl"], placement: "top", class: "top-[10vh] translate-x-[-50%]" },
-      { size: "full", class: "rounded-(--dialog-radius)" },
+      { size: ["xs", "sm", "md", "lg"], placement: "center", class: "top-[50%] translate-x-[-50%] translate-y-[-50%]" },
+      { size: ["xs", "sm", "md", "lg"], placement: "top", class: "top-[10vh] translate-x-[-50%]" },
     ],
     defaultVariants: { size: "md", placement: "center" },
   }

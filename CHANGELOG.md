@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- Fewer variants, taken from a scan of seventeen sprint pages: Dialog `xl` and `full` sizes, Field `responsive`, Item `muted` and the input group `block-start` and `block-end` addons are gone. No screen and no example used them. The README has the table of what the screens use.
+
 ## 0.8.0
 
 - Cards are one family now: Content Card (stacked, side and overlay layouts) and Info Card, next to Product Card. The sprint's ten or more named cards map onto these. The README has a table of what the screens use.

@@ -38,14 +38,18 @@ Colors and radius come from the Figma variables (Foundations file), through the 
 
 ## What the screens use
 
-The kit is cut to what the design sprint screens use, not to what shadcn can do. These numbers come from a read-only scan of seven sprint pages (Home, Buy now, Theme Park, Buy Ticket, Profile, My Tickets, Guest Information).
+The kit is cut to what the design sprint screens use, not to what shadcn can do. These numbers come from a read-only scan of seventeen sprint pages (Home, Buy now, Theme Park, Buy Ticket, Profile, My Tickets, Guest Information, Events, Sign in, Sign up, News, Campaigns, Shopping Avenue, Accomodation, ATLAS Chat, My Orders, Ticket Success, My Guests, Profile / Account).
 
 | Part | In the screens | In the kit |
 | --- | --- | --- |
-| Button | Default, Outline, Ghost, Link. Sizes default, sm, lg, icon-sm, icon-lg (xs inside input groups) | all of shadcn's, kept |
-| Badge | Default, Outline, Secondary, Destructive, and the color pool | Ghost and Link are gone |
-| Alert | Default, Informative, Success, Destructive, Gradient | same |
-| Cards | about ten named cards (ticket, listing, land carousel, attraction list, campaign, hotel mega, highlight, privileges, ...) | **Content Card** (stacked, side, overlay), **Product Card** (ticket and product) and **Info Card** (tips, privileges) |
+| Button | Default, Outline, Ghost, Secondary, Link. Sizes default, sm, lg, icon, icon-sm, icon-lg. xs only inside input groups | all kept. Destructive is not in any screen yet; it stays for delete flows |
+| Badge | Default, Outline, Secondary, Destructive, plus status colors (warning, verified) | Ghost and Link are gone |
+| Alert | Default, Informative, Success, Destructive, Gradient | unchanged |
+| Dialog | one size (sm) | xs, sm, md, lg. xl and full are gone |
+| Field | vertical (horizontal for switches and checkboxes) | `responsive` is gone |
+| Input group | addons at the start or the end of the line (icon, key hint, check, dropdown, button) | the `block-start` and `block-end` addons are gone |
+| Item | Default, Outline | `muted` is gone |
+| Cards | about ten named cards (ticket, listing, land carousel, attraction list, campaign, hotel mega, highlight, privileges, ...) | **Content Card** (stacked, side, overlay), **Product Card** and **Info Card** |
 
 The Cards pages in the docs list 22 canonical cards from the Figma kits. In code three components cover them, and no card changes its look:
 
